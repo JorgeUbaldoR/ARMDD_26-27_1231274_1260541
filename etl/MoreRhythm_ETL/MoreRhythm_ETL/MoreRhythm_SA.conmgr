@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="(local).master"
+  DTS:DTSID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=(local);Initial Catalog=master;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-MoreRhythm_ETL-{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}(local).master;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
