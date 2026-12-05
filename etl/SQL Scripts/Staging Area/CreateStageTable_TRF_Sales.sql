@@ -26,3 +26,5 @@ BEGIN
         CONSTRAINT [PK_TRF_Sales] PRIMARY KEY ([InvoiceLineNumber])
     )
 END
+ELSE
+    TRUNCATE TABLE [dbo].[TRF_Sales]

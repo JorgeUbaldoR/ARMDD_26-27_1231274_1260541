@@ -7,3 +7,5 @@ BEGIN
         [LoadDate] [datetime]    NOT NULL DEFAULT (GETDATE())
     )
 END
+ELSE
+    TRUNCATE TABLE [dbo].[EXT_categories]

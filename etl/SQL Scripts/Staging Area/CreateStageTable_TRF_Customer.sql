@@ -16,3 +16,5 @@ BEGIN
         CONSTRAINT [PK_TRF_Customer] PRIMARY KEY ([CustomerNumber])
     )
 END
+ELSE
+    TRUNCATE TABLE [dbo].[TRF_Customer]
