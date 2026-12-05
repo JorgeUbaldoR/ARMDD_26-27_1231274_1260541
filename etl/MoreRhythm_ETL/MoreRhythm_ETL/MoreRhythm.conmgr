@@ -6,7 +6,7 @@
   <DTS:PropertyExpression
     DTS:Name="InitialCatalog">@[$Project::SourceDBName]</DTS:PropertyExpression>
   <DTS:PropertyExpression
-    DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+    DTS:Name="ServerName">@[$Project::SourceServerName]</DTS:PropertyExpression>
   <DTS:ObjectData>
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
