@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="38"
-  DTS:VersionGUID="{724CE9DF-789D-446E-83EC-C4169E6530C1}">
+  DTS:VersionBuild="39"
+  DTS:VersionGUID="{8FC6E923-14E0-4319-93A1-1B8ECAE8DA21}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -3046,22 +3046,6 @@ FROM dbo.TRF_Customer</property>
                       externalMetadataColumnId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
                       lineageId="Package\Transform Customers\EXT_customers.Outputs[OLE DB Source Output].Columns[last_update_time]" />
                     <inputColumn
-                      refId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].Columns[Name]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="55"
-                      cachedName="Name"
-                      externalMetadataColumnId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
-                      lineageId="Package\Transform Customers\Clean Customer.Outputs[Derived Column Output].Columns[Name]" />
-                    <inputColumn
-                      refId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].Columns[Segment]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="25"
-                      cachedName="Segment"
-                      externalMetadataColumnId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
-                      lineageId="Package\Transform Customers\Clean Customer.Outputs[Derived Column Output].Columns[Segment]" />
-                    <inputColumn
                       refId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].Columns[ErrorCode]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -3083,6 +3067,22 @@ FROM dbo.TRF_Customer</property>
                       cachedName="ErrorDate"
                       externalMetadataColumnId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDate]"
                       lineageId="Package\Transform Customers\Add Missing Name Error.Outputs[Derived Column Output].Columns[ErrorDate]" />
+                    <inputColumn
+                      refId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Transform Customers\EXT_customers.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].Columns[segment]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="segment"
+                      externalMetadataColumnId="Package\Transform Customers\ERR_customers.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                      lineageId="Package\Transform Customers\EXT_customers.Outputs[OLE DB Source Output].Columns[segment]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -13145,17 +13145,17 @@ where [refTable].[DuplicateNumber] = ?</property>
           </components>
           <paths>
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output8]"
+              refId="Package\Transform Sales.Paths[Derived Column Output]"
               endId="Package\Transform Sales\TRF_Sales.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Calculate Amounts.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output5]"
+              refId="Package\Transform Sales.Paths[Derived Column Output1]"
               endId="Package\Transform Sales\Invoice Errors.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Add E05 Error.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output4]"
+              refId="Package\Transform Sales.Paths[Derived Column Output2]"
               endId="Package\Transform Sales\Customer Exists?.Inputs[Lookup Input]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Set Customer Number.Outputs[Derived Column Output]" />
@@ -13165,27 +13165,27 @@ where [refTable].[DuplicateNumber] = ?</property>
               name="Derived Column Output"
               startId="Package\Transform Sales\Add E02 Error.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output7]"
+              refId="Package\Transform Sales.Paths[Derived Column Output4]"
               endId="Package\Transform Sales\Invoice Errors.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Add E07 Rate Error.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output2]"
+              refId="Package\Transform Sales.Paths[Derived Column Output5]"
               endId="Package\Transform Sales\Line Errors.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Add E03 Error.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output]"
+              refId="Package\Transform Sales.Paths[Derived Column Output6]"
               endId="Package\Transform Sales\Quality Rules.Inputs[Conditional Split Input]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Clean Sales.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output1]"
+              refId="Package\Transform Sales.Paths[Derived Column Output7]"
               endId="Package\Transform Sales\Invoice Errors.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Add E01 Error.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Derived Column Output6]"
+              refId="Package\Transform Sales.Paths[Derived Column Output8]"
               endId="Package\Transform Sales\Invoice Errors.Inputs[Union All Input 4]"
               name="Derived Column Output"
               startId="Package\Transform Sales\Add E07 Currency Error.Outputs[Derived Column Output]" />
@@ -13200,27 +13200,27 @@ where [refTable].[DuplicateNumber] = ?</property>
               name="E03 Invalid Sign"
               startId="Package\Transform Sales\Quality Rules.Outputs[E03 Invalid Sign]" />
             <path
-              refId="Package\Transform Sales.Paths[Lookup Match Output2]"
-              endId="Package\Transform Sales\Exchange Rate.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Transform Sales\Map Currency.Outputs[Lookup Match Output]" />
-            <path
               refId="Package\Transform Sales.Paths[Lookup Match Output3]"
-              endId="Package\Transform Sales\Calculate Amounts.Inputs[Derived Column Input]"
+              endId="Package\Transform Sales\Map Currency.Inputs[Lookup Input]"
               name="Lookup Match Output"
-              startId="Package\Transform Sales\Exchange Rate.Outputs[Lookup Match Output]" />
+              startId="Package\Transform Sales\Customer Exists?.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Lookup Match Output]"
+              refId="Package\Transform Sales.Paths[Lookup Match Output2]"
               endId="Package\Transform Sales\Set Customer Number.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Transform Sales\Map Duplicate Customer.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Transform Sales.Paths[Lookup Match Output1]"
-              endId="Package\Transform Sales\Map Currency.Inputs[Lookup Input]"
+              endId="Package\Transform Sales\Calculate Amounts.Inputs[Derived Column Input]"
               name="Lookup Match Output"
-              startId="Package\Transform Sales\Customer Exists?.Outputs[Lookup Match Output]" />
+              startId="Package\Transform Sales\Exchange Rate.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Lookup No Match Output2]"
+              refId="Package\Transform Sales.Paths[Lookup Match Output]"
+              endId="Package\Transform Sales\Exchange Rate.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Transform Sales\Map Currency.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transform Sales.Paths[Lookup No Match Output]"
               endId="Package\Transform Sales\Add E07 Rate Error.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Transform Sales\Exchange Rate.Outputs[Lookup No Match Output]" />
@@ -13230,7 +13230,7 @@ where [refTable].[DuplicateNumber] = ?</property>
               name="Lookup No Match Output"
               startId="Package\Transform Sales\Map Currency.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Transform Sales.Paths[Lookup No Match Output]"
+              refId="Package\Transform Sales.Paths[Lookup No Match Output2]"
               endId="Package\Transform Sales\Add E05 Error.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Transform Sales\Customer Exists?.Outputs[Lookup No Match Output]" />
@@ -13313,13 +13313,21 @@ where [refTable].[DuplicateNumber] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="210.666666666667,42.6666666666667"
+          Id="Package\Detect Duplicate Customers"
+          TopLeft="618.513861070284,250.899988036156" />
+        <NodeLayout
+          Size="217.333333333334,42.6666666666667"
+          Id="Package\Remove Duplicate Customers"
+          TopLeft="615.180527736951,325.649984471798" />
+        <NodeLayout
           Size="181.333333333334,42.6666666666667"
           Id="Package\Transform Customers"
           TopLeft="633.180527736951,176.149991600514" />
         <NodeLayout
-          Size="210.666666666667,42.6666666666667"
-          Id="Package\Detect Duplicate Customers"
-          TopLeft="618.513861070284,250.899988036156" />
+          Size="156,42.6666666666667"
+          Id="Package\Transform Sales"
+          TopLeft="644.374971194194,417.949980070592" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="723.847194403618,218.81665826718">
@@ -13342,10 +13350,6 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="217.333333333334,42.6666666666667"
-          Id="Package\Remove Duplicate Customers"
-          TopLeft="615.180527736951,325.649984471798" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="723.847194403618,293.566654702823">
@@ -13368,10 +13372,6 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="156,42.6666666666667"
-          Id="Package\Transform Sales"
-          TopLeft="644.374971194194,417.949980070592" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="723.111082798906,368.316651138465">
@@ -13398,548 +13398,82 @@ where [refTable].[DuplicateNumber] = ?</property>
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\Transform Customers">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="152,42.6666666666667"
-          Id="Package\Transform Customers\EXT_customers"
-          TopLeft="568.708308103806,145.599993057251" />
-        <NodeLayout
-          Size="153.333333333334,42.6666666666667"
-          Id="Package\Transform Customers\Clean Customer"
-          TopLeft="568.041641437139,239.199988594056" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[OLE DB Source Output]"
-          TopLeft="644.708308103806,188.266659723918">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,50.9333288701376"
-              Start="0,0"
-              End="0,43.4333288701376">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,43.4333288701376" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="138,42.6666666666667"
-          Id="Package\Transform Customers\Valid Name?"
-          TopLeft="578.208307992047,324.349984533787" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Derived Column Output]"
-          TopLeft="645.958308047926,281.866655260722">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,42.4833292730651"
-              Start="0,0"
-              End="0,34.9833292730651">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.9833292730651" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="193.333333333334,42.6666666666667"
-          Id="Package\Transform Customers\Add Missing Name Error"
-          TopLeft="881.874960577117,328.899984316826" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Invalid Name]"
-          TopLeft="716.208307992047,347.95831775864">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="165.66665258507,0"
-              Start="0,0"
-              End="158.16665258507,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="158.16665258507,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="49.2603770737849,5,59.6458984375,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="153.333333333334,42.6666666666667"
-          Id="Package\Transform Customers\ERR_customers"
-          TopLeft="1134.99994926155,327.599984378815" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Derived Column Output1]"
-          TopLeft="1075.20829391045,349.583317681154">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="59.7916553510977,0"
-              Start="0,0"
-              End="52.2916553510977,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="52.2916553510977,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="140,42.6666666666667"
-          Id="Package\Transform Customers\Lookup Zone"
-          TopLeft="577.208307992047,429.649979512692" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Valid Name]"
-          TopLeft="647.208307992047,367.016651200454">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,62.6333283122382"
-              Start="0,0"
-              End="0,55.1333283122382">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,55.1333283122382" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-25.90953125,22.6921524373691,51.8190625,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="153.333333333334,42.6666666666667"
-          Id="Package\Transform Customers\Lookup Country"
-          TopLeft="570.54164132538,526.499974894525" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Lookup Match Output]"
-          TopLeft="647.208307992047,472.316646179359">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,54.1833287151657"
-              Start="0,0"
-              End="0,46.6833287151657">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,46.6833287151657" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,17.5369768575829,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="204,42.6666666666667"
-          Id="Package\Transform Customers\Lookup Locality Correction"
-          TopLeft="545.208307992047,621.39997036934" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Lookup Match Output1]"
-          TopLeft="647.208307992047,569.166641561191">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,52.2333288081488"
-              Start="0,0"
-              End="0,44.7333288081488">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,44.7333288081488" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,16.5619769040744,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="184,42.6666666666667"
-          Id="Package\Transform Customers\Final Customer Values"
-          TopLeft="555.833307964107,713.266634308499" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Lookup Match Output2]"
-          TopLeft="647.520807978077,664.066637036007">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,49.1999972724918"
-              Start="0,0"
-              End="0,41.6999972724918">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,41.6999972724918" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,15.0453111362459,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\Transform Customers\OLE DB Destination"
-          TopLeft="561.249974910171,785.383302431902" />
-        <EdgeLayout
-          Id="Package\Transform Customers.Paths[Derived Column Output2]"
-          TopLeft="647.541641437139,755.933300975165">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,29.4500014567373"
-              Start="0,0"
-              End="0,21.9500014567373">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,21.9500014567373" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Customers\EXT_customers">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Customers\ERR_customers">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Customers\Lookup Zone">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Customers\Lookup Country">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Customers\Lookup Locality Correction">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Customers\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\Detect Duplicate Customers">
     <LayoutInfo>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\TRF_Customer"
-          TopLeft="826.499088632936,187.999994397164" />
-        <NodeLayout
-          Size="160,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Already Mapped?"
-          TopLeft="821.165755299602,278.571420269353" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[OLE DB Source Output]"
-          TopLeft="901.165755299602,230.66666106383">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.9047592055232"
-              Start="0,0"
-              End="0,40.4047592055232">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,40.4047592055232" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="160,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Customer Exists?"
-          TopLeft="821.165755299602,379.285702982119" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Lookup No Match Output]"
-          TopLeft="901.165755299602,321.23808693602">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,58.0476160460993"
-              Start="0,0"
-              End="0,50.5476160460993">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,50.5476160460993" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,19.4691205230497,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="236,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Fuzzy Lookup Existing Customers"
-          TopLeft="783.165755299602,464.285700448922" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Lookup No Match Output1]"
-          TopLeft="901.165755299602,421.952369648786">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,42.333330800136"
-              Start="0,0"
-              End="0,34.833330800136">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.833330800136" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,11.611977900068,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.666666666667,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Matches Existing?"
-          TopLeft="819.832421966269,561.428554696697" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Fuzzy Lookup Output]"
-          TopLeft="901.165755299602,506.952367115589">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,54.476187581108"
-              Start="0,0"
-              End="0,46.976187581108">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,46.976187581108" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Sort Survivors"
+          TopLeft="1027.57689245275,728.538448856428" />
         <NodeLayout
           Size="196.666666666667,42.6666666666667"
           Id="Package\Detect Duplicate Customers\Group Similar Customers"
           TopLeft="1079.68800158035,559.395587724317" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[New Customer]"
-          TopLeft="982.499088632935,581.74540454384">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="97.1889129474113,0"
-              Start="0,0"
-              End="89.6889129474113,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="89.6889129474113,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="11.9557650674556,5,65.7773828125,9.5537109375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
-          Size="135.333333333334,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Is Survivor?"
-          TopLeft="1110.35466824701,644.04638066695" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Fuzzy Grouping Output]"
-          TopLeft="1178.02133491368,602.062254390983">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,41.9841262759671"
-              Start="0,0"
-              End="0,34.4841262759671">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.4841262759671" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Find Survivor"
+          TopLeft="1107.35466824701,810.205116417164" />
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\All Duplicates"
+          TopLeft="829.832421966269,815.582740402792" />
+        <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\MAP_DuplicateCustomer"
+          TopLeft="803.832421966269,889.444430636036" />
+        <NodeLayout
+          Size="160,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Already Mapped?"
+          TopLeft="821.165755299602,278.571420269353" />
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Fuzzy Lookup Existing Customers"
+          TopLeft="783.165755299602,464.285700448922" />
         <NodeLayout
           Size="150.666666666667,42.6666666666667"
           Id="Package\Detect Duplicate Customers\Sort Duplicates"
           TopLeft="1199.07688734165,726.538449363067" />
         <NodeLayout
-          Size="145.333333333334,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Sort Survivors"
-          TopLeft="1027.57689245275,728.538448856428" />
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\TRF_Customer"
+          TopLeft="826.499088632936,187.999994397164" />
+        <NodeLayout
+          Size="135.333333333334,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Is Survivor?"
+          TopLeft="1110.35466824701,644.04638066695" />
+        <NodeLayout
+          Size="160,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Customer Exists?"
+          TopLeft="821.165755299602,379.285702982119" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Detect Duplicate Customers\Matches Existing?"
+          TopLeft="819.832421966269,561.428554696697" />
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Union All Output 1]"
+          TopLeft="901.165755299602,858.249407069458">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.1950235665773"
+              Start="0,0"
+              End="0,23.6950235665773">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.6950235665773" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Detect Duplicate Customers.Paths[Survivor]"
           TopLeft="1156.79911269146,686.713047333617">
@@ -13973,6 +13507,270 @@ where [refTable].[DuplicateNumber] = ?</property>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
               BoundingBox="-47.0821322547727,22.0233864036366,37.6087109375,9.5537109375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Sort Output1]"
+          TopLeft="1274.41022067498,769.205116029734">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-74.1666635390784,41.00000038743"
+              Start="0,0"
+              End="-74.1666635390784,33.50000038743">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3246270955275" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3246270955275"
+                    Point2="0,24.3246270955275"
+                    Point3="-4,24.3246270955275" />
+                  <mssgle:LineSegment
+                    End="-70.1666635390784,24.3246270955275" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-70.1666635390784,24.3246270955275"
+                    Point2="-74.1666635390784,24.3246270955275"
+                    Point3="-74.1666635390784,28.3246270955275" />
+                  <mssgle:LineSegment
+                    End="-74.1666635390784,33.50000038743" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Sort Output]"
+          TopLeft="1100.24355911941,771.205115523094">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="55.5555535720455,39.0000008940692"
+              Start="0,0"
+              End="55.5555535720455,31.5000008940692">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.1380602319292" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.1380602319292"
+                    Point2="0,23.1380602319292"
+                    Point3="4,23.1380602319292" />
+                  <mssgle:LineSegment
+                    End="51.5555535720455,23.1380602319292" />
+                  <mssgle:CubicBezierSegment
+                    Point1="51.5555535720455,23.1380602319292"
+                    Point2="55.5555535720455,23.1380602319292"
+                    Point3="55.5555535720455,27.1380602319292" />
+                  <mssgle:LineSegment
+                    End="55.5555535720455,31.5000008940692" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[OLE DB Source Output]"
+          TopLeft="901.165755299602,230.66666106383">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.9047592055232"
+              Start="0,0"
+              End="0,40.4047592055232">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.4047592055232" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[New Customer]"
+          TopLeft="982.499088632935,581.74540454384">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="97.1889129474113,0"
+              Start="0,0"
+              End="89.6889129474113,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="89.6889129474113,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="11.9557650674556,5,65.7773828125,9.5537109375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Merge Join Output]"
+          TopLeft="1107.35466824701,834.227261743311">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-134.855579614078,0"
+              Start="0,0"
+              End="-127.355579614078,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-127.355579614078,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Lookup No Match Output1]"
+          TopLeft="901.165755299602,421.952369648786">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.333330800136"
+              Start="0,0"
+              End="0,34.833330800136">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.833330800136" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,11.611977900068,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Lookup No Match Output]"
+          TopLeft="901.165755299602,321.23808693602">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.0476160460993"
+              Start="0,0"
+              End="0,50.5476160460993">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.5476160460993" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,19.4691205230497,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Fuzzy Lookup Output]"
+          TopLeft="901.165755299602,506.952367115589">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.476187581108"
+              Start="0,0"
+              End="0,46.976187581108">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.976187581108" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Fuzzy Grouping Output]"
+          TopLeft="1178.02133491368,602.062254390983">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.9841262759671"
+              Start="0,0"
+              End="0,34.4841262759671">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.4841262759671" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detect Duplicate Customers.Paths[Existing Duplicate]"
+          TopLeft="901.165755299602,604.095221363363">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,211.487519039428"
+              Start="0,0"
+              End="0,203.987519039428">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,203.987519039428" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-39.55634765625,96.1622165509641,79.1126953125,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -14012,208 +13810,19 @@ where [refTable].[DuplicateNumber] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="141.333333333334,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\Find Survivor"
-          TopLeft="1107.35466824701,810.205116417164" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Sort Output]"
-          TopLeft="1100.24355911941,771.205115523094">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="55.5555535720455,39.0000008940692"
-              Start="0,0"
-              End="55.5555535720455,31.5000008940692">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,19.1380602319292" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,19.1380602319292"
-                    Point2="0,23.1380602319292"
-                    Point3="4,23.1380602319292" />
-                  <mssgle:LineSegment
-                    End="51.5555535720455,23.1380602319292" />
-                  <mssgle:CubicBezierSegment
-                    Point1="51.5555535720455,23.1380602319292"
-                    Point2="55.5555535720455,23.1380602319292"
-                    Point3="55.5555535720455,27.1380602319292" />
-                  <mssgle:LineSegment
-                    End="55.5555535720455,31.5000008940692" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Sort Output1]"
-          TopLeft="1274.41022067498,769.205116029734">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-74.1666635390784,41.00000038743"
-              Start="0,0"
-              End="-74.1666635390784,33.50000038743">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,20.3246270955275" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,20.3246270955275"
-                    Point2="0,24.3246270955275"
-                    Point3="-4,24.3246270955275" />
-                  <mssgle:LineSegment
-                    End="-70.1666635390784,24.3246270955275" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-70.1666635390784,24.3246270955275"
-                    Point2="-74.1666635390784,24.3246270955275"
-                    Point3="-74.1666635390784,28.3246270955275" />
-                  <mssgle:LineSegment
-                    End="-74.1666635390784,33.50000038743" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="142.666666666667,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\All Duplicates"
-          TopLeft="829.832421966269,815.582740402792" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Merge Join Output]"
-          TopLeft="1107.35466824701,834.227261743311">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-134.855579614078,0"
-              Start="0,0"
-              End="-127.355579614078,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-127.355579614078,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Existing Duplicate]"
-          TopLeft="901.165755299602,604.095221363363">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,211.487519039428"
-              Start="0,0"
-              End="0,203.987519039428">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,203.987519039428" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-39.55634765625,96.1622165509641,79.1126953125,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="194.666666666667,42.6666666666667"
-          Id="Package\Detect Duplicate Customers\MAP_DuplicateCustomer"
-          TopLeft="803.832421966269,889.444430636036" />
-        <EdgeLayout
-          Id="Package\Detect Duplicate Customers.Paths[Union All Output 1]"
-          TopLeft="901.165755299602,858.249407069458">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,31.1950235665773"
-              Start="0,0"
-              End="0,23.6950235665773">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,23.6950235665773" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Detect Duplicate Customers\TRF_Customer">
+    design-time-name="Package\Detect Duplicate Customers\MAP_DuplicateCustomer">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Detect Duplicate Customers\Already Mapped?">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Detect Duplicate Customers\Customer Exists?">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -14231,7 +13840,412 @@ where [refTable].[DuplicateNumber] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Detect Duplicate Customers\MAP_DuplicateCustomer">
+    design-time-name="Package\Detect Duplicate Customers\TRF_Customer">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Detect Duplicate Customers\Customer Exists?">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Detect Duplicate Customers\Already Mapped?">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Transform Customers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="204,42.6666666666667"
+          Id="Package\Transform Customers\Lookup Locality Correction"
+          TopLeft="545.208307992047,621.39997036934" />
+        <NodeLayout
+          Size="153.333333333334,42.6666666666667"
+          Id="Package\Transform Customers\Lookup Country"
+          TopLeft="570.54164132538,526.499974894525" />
+        <NodeLayout
+          Size="140,42.6666666666667"
+          Id="Package\Transform Customers\Lookup Zone"
+          TopLeft="577.208307992047,429.649979512692" />
+        <NodeLayout
+          Size="184,42.6666666666667"
+          Id="Package\Transform Customers\Final Customer Values"
+          TopLeft="555.833307964107,713.266634308499" />
+        <NodeLayout
+          Size="138,42.6666666666667"
+          Id="Package\Transform Customers\Valid Name?"
+          TopLeft="578.208307992047,324.349984533787" />
+        <NodeLayout
+          Size="153.333333333334,42.6666666666667"
+          Id="Package\Transform Customers\ERR_customers"
+          TopLeft="1134.99994926155,327.599984378815" />
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Transform Customers\EXT_customers"
+          TopLeft="568.708308103806,145.599993057251" />
+        <NodeLayout
+          Size="193.333333333334,42.6666666666667"
+          Id="Package\Transform Customers\Add Missing Name Error"
+          TopLeft="881.874960577117,328.899984316826" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Transform Customers\OLE DB Destination"
+          TopLeft="561.249974910171,785.383302431902" />
+        <NodeLayout
+          Size="153.333333333334,42.6666666666667"
+          Id="Package\Transform Customers\Clean Customer"
+          TopLeft="568.041641437139,239.199988594056" />
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Valid Name]"
+          TopLeft="647.208307992047,367.016651200454">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62.6333283122382"
+              Start="0,0"
+              End="0,55.1333283122382">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.1333283122382" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-25.90953125,22.6921524373691,51.8190625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[OLE DB Source Output]"
+          TopLeft="644.708308103806,188.266659723918">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.9333288701376"
+              Start="0,0"
+              End="0,43.4333288701376">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.4333288701376" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Lookup Match Output2]"
+          TopLeft="647.520807978077,664.066637036007">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.1999972724918"
+              Start="0,0"
+              End="0,41.6999972724918">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.6999972724918" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,15.0453111362459,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Lookup Match Output1]"
+          TopLeft="647.208307992047,569.166641561191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.2333288081488"
+              Start="0,0"
+              End="0,44.7333288081488">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.7333288081488" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,16.5619769040744,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Lookup Match Output]"
+          TopLeft="647.208307992047,472.316646179359">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.1833287151657"
+              Start="0,0"
+              End="0,46.6833287151657">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.6833287151657" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,17.5369768575829,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Invalid Name]"
+          TopLeft="716.208307992047,347.95831775864">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="165.66665258507,0"
+              Start="0,0"
+              End="158.16665258507,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="158.16665258507,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="49.2603770737849,5,59.6458984375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Derived Column Output2]"
+          TopLeft="647.541641437139,755.933300975165">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.4500014567373"
+              Start="0,0"
+              End="0,21.9500014567373">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.9500014567373" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Derived Column Output1]"
+          TopLeft="1075.20829391045,349.583317681154">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.7916553510977,0"
+              Start="0,0"
+              End="52.2916553510977,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="52.2916553510977,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Customers.Paths[Derived Column Output]"
+          TopLeft="645.958308047926,281.866655260722">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.4833292730651"
+              Start="0,0"
+              End="0,34.9833292730651">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.9833292730651" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Customers\Lookup Locality Correction">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Customers\Lookup Country">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Customers\Lookup Zone">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Customers\ERR_customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Customers\EXT_customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Customers\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -14249,301 +14263,119 @@ where [refTable].[DuplicateNumber] = ?</property>
       <GraphLayout
         Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="177.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\EXT_invoices + lines"
-          TopLeft="747.648462093963,207.666660477718" />
+          Size="169.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Split Invoice Errors"
+          TopLeft="1546.06056384968,397.878776021076" />
         <NodeLayout
-          Size="133.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Clean Sales"
-          TopLeft="769.648462093963,301.999990999699" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[OLE DB Source Output]"
-          TopLeft="836.315128760629,250.333327144385">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,51.6666638553143"
-              Start="0,0"
-              End="0,44.1666638553143">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,44.1666638553143" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="206.666666666667,42.6666666666667"
+          Id="Package\Transform Sales\Remove Duplicate Invoices"
+          TopLeft="1684.72722638375,482.54544016448" />
         <NodeLayout
-          Size="141.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Quality Rules"
-          TopLeft="765.648462093963,395.333321551482" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output]"
-          TopLeft="836.315128760629,344.666657666366">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,50.6666638851165"
-              Start="0,0"
-              End="0,43.1666638851165">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,43.1666638851165" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="145.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Add E01 Error"
-          TopLeft="1038.51512056499,391.333321670692" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[E01 Invoice Totals]"
-          TopLeft="906.981795427296,414.66665494442">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="131.533325137695,0"
-              Start="0,0"
-              End="124.033325137695,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="124.033325137695,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="20.8390844438475,5,82.35515625,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="184,42.6666666666667"
+          Id="Package\Transform Sales\Set Customer Number"
+          TopLeft="387.437217547264,510.22221089734" />
         <NodeLayout
           Size="145.333333333334,42.6666666666667"
           Id="Package\Transform Sales\Add E03 Error"
           TopLeft="762.981795447164,519.999984502793" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[E03 Invalid Sign]"
-          TopLeft="835.98179543723,437.999988218149">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,81.999996284644"
-              Start="0,0"
-              End="0,74.499996284644">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,74.499996284644" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-36.02193359375,16.0613127741076,72.0438671875,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\Transform Sales\Map Duplicate Customer"
+          TopLeft="382.103884213931,400.888880822394" />
+        <NodeLayout
+          Size="177.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\EXT_invoices + lines"
+          TopLeft="747.648462093963,207.666660477718" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\ERR_invoices"
+          TopLeft="1722.72722525127,563.212104446961" />
+        <NodeLayout
+          Size="128,42.6666666666667"
+          Id="Package\Transform Sales\TRF_Sales"
+          TopLeft="415.437217547264,973.333314498266" />
+        <NodeLayout
+          Size="190.666666666667,42.6666666666667"
+          Id="Package\Transform Sales\Add E07 Currency Error"
+          TopLeft="31.2121199441677,700.313123065113" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Add E02 Error"
+          TopLeft="1496.72723198659,483.878773458077" />
+        <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Transform Sales\Calculate Amounts"
+          TopLeft="396.103884213931,877.77775783009" />
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Exchange Rate"
+          TopLeft="404.770550880597,795.777765042252" />
+        <NodeLayout
+          Size="133.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Clean Sales"
+          TopLeft="769.648462093963,301.999990999699" />
+        <NodeLayout
+          Size="130.666666666667,42.6666666666667"
+          Id="Package\Transform Sales\Line Errors"
+          TopLeft="770.981795427296,652.444426523315" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Add E05 Error"
+          TopLeft="116.515148380489,607.888881607189" />
+        <NodeLayout
+          Size="169.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\ERR_invoices_lines"
+          TopLeft="755.515128999048,735.333318730196" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Quality Rules"
+          TopLeft="765.648462093963,395.333321551482" />
+        <NodeLayout
+          Size="144,42.6666666666667"
+          Id="Package\Transform Sales\Map Currency"
+          TopLeft="407.437217547264,702.888880564107" />
+        <NodeLayout
+          Size="160,42.6666666666667"
+          Id="Package\Transform Sales\Customer Exists?"
+          TopLeft="399.437217547264,607.555541329914" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transform Sales\Add E01 Error"
+          TopLeft="1038.51512056499,391.333321670692" />
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\Transform Sales\Add E07 Rate Error"
+          TopLeft="3.97364203763573E-08,796.666657626629" />
         <NodeLayout
           Size="145.333333333334,42.6666666666667"
           Id="Package\Transform Sales\Invoice Errors"
           TopLeft="1300.18177943338,398.666654785475" />
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output1]"
-          TopLeft="1183.84845389832,416.333321561416">
+          Id="Package\Transform Sales.Paths[Derived Column Output4]"
+          TopLeft="18.6666686932245,796.666657626629">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="116.333325535059,0"
+              EndConnector="1319.84844407348,-355.333336174488"
               Start="0,0"
-              End="108.833325535059,0">
+              End="1319.84844407348,-347.833336174488">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="108.833325535059,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="169.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Split Invoice Errors"
-          TopLeft="1546.06056384968,397.878776021076" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Union All Output 1]"
-          TopLeft="1445.51511276671,419.606048736609">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="100.545451082967,0"
-              Start="0,0"
-              End="93.0454510829668,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="93.0454510829668,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="145.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Add E02 Error"
-          TopLeft="1496.72723198659,483.878773458077" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Multicast Output 1]"
-          TopLeft="1630.72723051634,440.545442687743">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-61.3333318630857,43.3333307703336"
-              Start="0,0"
-              End="-61.3333318630857,35.8333307703336">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,17.6666653851669" />
+                    End="0,-304.62062021562" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,17.6666653851669"
-                    Point2="0,21.6666653851669"
-                    Point3="-4,21.6666653851669" />
+                    Point1="0,-304.62062021562"
+                    Point2="0,-308.62062021562"
+                    Point3="4,-308.62062021562" />
                   <mssgle:LineSegment
-                    End="-57.3333318630857,21.6666653851669" />
+                    End="1315.84844407348,-308.62062021562" />
                   <mssgle:CubicBezierSegment
-                    Point1="-57.3333318630857,21.6666653851669"
-                    Point2="-61.3333318630857,21.6666653851669"
-                    Point3="-61.3333318630857,25.6666653851669" />
+                    Point1="1315.84844407348,-308.62062021562"
+                    Point2="1319.84844407348,-308.62062021562"
+                    Point3="1319.84844407348,-312.62062021562" />
                   <mssgle:LineSegment
-                    End="-61.3333318630857,35.8333307703336" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="206.666666666667,42.6666666666667"
-          Id="Package\Transform Sales\Remove Duplicate Invoices"
-          TopLeft="1684.72722638375,482.54544016448" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Multicast Output 2]"
-          TopLeft="1657.61611940523,440.545442687743">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="130.444440311855,41.9999974767366"
-              Start="0,0"
-              End="130.444440311855,34.4999974767366">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.0358804117808" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.0358804117808"
-                    Point2="0,17.0358804117808"
-                    Point3="4,17.0358804117808" />
-                  <mssgle:LineSegment
-                    End="126.444440311855,17.0358804117808" />
-                  <mssgle:CubicBezierSegment
-                    Point1="126.444440311855,17.0358804117808"
-                    Point2="130.444440311855,17.0358804117808"
-                    Point3="130.444440311855,21.0358804117808" />
-                  <mssgle:LineSegment
-                    End="130.444440311855,34.4999974767366" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="141.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\ERR_invoices"
-          TopLeft="1722.72722525127,563.212104446961" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Sort Output]"
-          TopLeft="1790.72722581751,525.212106831147">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,37.9999976158143"
-              Start="0,0"
-              End="0,30.4999976158143">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,30.4999976158143" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="130.666666666667,42.6666666666667"
-          Id="Package\Transform Sales\Line Errors"
-          TopLeft="770.981795427296,652.444426523315" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output2]"
-          TopLeft="835.648462113831,562.666651169459">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-19.777777797646,89.7777753538556"
-              Start="0,0"
-              End="-19.777777797646,82.2777753538556">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,49.2150523266806" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,49.2150523266806"
-                    Point2="0,53.2150523266806"
-                    Point3="-4,53.2150523266806" />
-                  <mssgle:LineSegment
-                    End="-15.777777797646,53.2150523266806" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-15.777777797646,53.2150523266806"
-                    Point2="-19.777777797646,53.2150523266806"
-                    Point3="-19.777777797646,57.2150523266806" />
-                  <mssgle:LineSegment
-                    End="-19.777777797646,82.2777753538556" />
+                    End="1319.84844407348,-347.833336174488" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -14586,94 +14418,8 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="169.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\ERR_invoices_lines"
-          TopLeft="755.515128999048,735.333318730196" />
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Union All Output 11]"
-          TopLeft="838.248462213172,695.111093189982">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,40.2222255402141"
-              Start="0,0"
-              End="0,32.7222255402141">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,32.7222255402141" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="194.666666666667,42.6666666666667"
-          Id="Package\Transform Sales\Map Duplicate Customer"
-          TopLeft="382.103884213931,400.888880822394" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Valid]"
-          TopLeft="765.648462093963,419.444434520271">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-188.877911213365,0"
-              Start="0,0"
-              End="-181.377911213365,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-181.377911213365,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-102.040127481683,5,22.70234375,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="184,42.6666666666667"
-          Id="Package\Transform Sales\Set Customer Number"
-          TopLeft="387.437217547264,510.22221089734" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Lookup Match Output]"
-          TopLeft="479.437217547264,443.555547489061">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,66.6666634082792"
-              Start="0,0"
-              End="0,59.1666634082792">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,59.1666634082792" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,23.7786442041396,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="160,42.6666666666667"
-          Id="Package\Transform Sales\Customer Exists?"
-          TopLeft="399.437217547264,607.555541329914" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output4]"
+          Id="Package\Transform Sales.Paths[Derived Column Output2]"
           TopLeft="479.437217547264,552.888877564007">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -14694,36 +14440,8 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="145.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Add E05 Error"
-          TopLeft="116.515148380489,607.888881607189" />
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Lookup No Match Output]"
-          TopLeft="399.437217547264,629.055544801885">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-137.588735833442,0"
-              Start="0,0"
-              End="-130.088735833442,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-130.088735833442,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-120.850754635471,5,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output5]"
+          Id="Package\Transform Sales.Paths[Derived Column Output1]"
           TopLeft="189.181815047155,607.888881607189">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -14756,38 +14474,232 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="144,42.6666666666667"
-          Id="Package\Transform Sales\Map Currency"
-          TopLeft="407.437217547264,702.888880564107" />
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Lookup Match Output1]"
-          TopLeft="479.437217547264,650.222207996581">
+          Id="Package\Transform Sales.Paths[Derived Column Output]"
+          TopLeft="479.437217547264,920.444424496757">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,52.6666725675263"
+              EndConnector="0,52.8888900015091"
               Start="0,0"
-              End="0,45.1666725675263">
+              End="0,45.3888900015091">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,45.1666725675263" />
+                    End="0,45.3888900015091" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Valid]"
+          TopLeft="765.648462093963,419.444434520271">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-188.877911213365,0"
+              Start="0,0"
+              End="-181.377911213365,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-181.377911213365,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,16.7786487837632,96.3827734375,11.609375"
+              BoundingBox="-102.040127481683,5,22.70234375,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="190.666666666667,42.6666666666667"
-          Id="Package\Transform Sales\Add E07 Currency Error"
-          TopLeft="31.2121199441677,700.313123065113" />
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Union All Output 11]"
+          TopLeft="838.248462213172,695.111093189982">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.2222255402141"
+              Start="0,0"
+              End="0,32.7222255402141">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.7222255402141" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Union All Output 1]"
+          TopLeft="1445.51511276671,419.606048736609">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="100.545451082967,0"
+              Start="0,0"
+              End="93.0454510829668,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="93.0454510829668,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Sort Output]"
+          TopLeft="1790.72722581751,525.212106831147">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.9999976158143"
+              Start="0,0"
+              End="0,30.4999976158143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4999976158143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[OLE DB Source Output]"
+          TopLeft="836.315128760629,250.333327144385">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51.6666638553143"
+              Start="0,0"
+              End="0,44.1666638553143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.1666638553143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Multicast Output 2]"
+          TopLeft="1657.61611940523,440.545442687743">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="130.444440311855,41.9999974767366"
+              Start="0,0"
+              End="130.444440311855,34.4999974767366">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.0358804117808" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.0358804117808"
+                    Point2="0,17.0358804117808"
+                    Point3="4,17.0358804117808" />
+                  <mssgle:LineSegment
+                    End="126.444440311855,17.0358804117808" />
+                  <mssgle:CubicBezierSegment
+                    Point1="126.444440311855,17.0358804117808"
+                    Point2="130.444440311855,17.0358804117808"
+                    Point3="130.444440311855,21.0358804117808" />
+                  <mssgle:LineSegment
+                    End="130.444440311855,34.4999974767366" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Multicast Output 1]"
+          TopLeft="1630.72723051634,440.545442687743">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-61.3333318630857,43.3333307703336"
+              Start="0,0"
+              End="-61.3333318630857,35.8333307703336">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6666653851669" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.6666653851669"
+                    Point2="0,21.6666653851669"
+                    Point3="-4,21.6666653851669" />
+                  <mssgle:LineSegment
+                    End="-57.3333318630857,21.6666653851669" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-57.3333318630857,21.6666653851669"
+                    Point2="-61.3333318630857,21.6666653851669"
+                    Point3="-61.3333318630857,25.6666653851669" />
+                  <mssgle:LineSegment
+                    End="-61.3333318630857,35.8333307703336" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Lookup No Match Output2]"
+          TopLeft="399.437217547264,629.055544801885">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-137.588735833442,0"
+              Start="0,0"
+              End="-130.088735833442,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-130.088735833442,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-120.850754635471,5,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Transform Sales.Paths[Lookup No Match Output1]"
           TopLeft="407.437217547264,722.934335147944">
@@ -14813,7 +14725,175 @@ where [refTable].[DuplicateNumber] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output6]"
+          Id="Package\Transform Sales.Paths[Lookup No Match Output]"
+          TopLeft="404.770550880597,817.555544667774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-234.103884174194,0"
+              Start="0,0"
+              End="-226.603884174194,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-226.603884174194,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-169.108328805847,5,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Lookup Match Output3]"
+          TopLeft="479.437217547264,650.222207996581">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.6666725675263"
+              Start="0,0"
+              End="0,45.1666725675263">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.1666725675263" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,16.7786487837632,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Lookup Match Output2]"
+          TopLeft="479.437217547264,443.555547489061">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,66.6666634082792"
+              Start="0,0"
+              End="0,59.1666634082792">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.1666634082792" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,23.7786442041396,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Lookup Match Output1]"
+          TopLeft="479.437217547264,838.444431708919">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.3333261211715"
+              Start="0,0"
+              End="0,31.8333261211715">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.8333261211715" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,10.1119755605857,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Lookup Match Output]"
+          TopLeft="479.437217547264,745.555547230774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.2222178114785"
+              Start="0,0"
+              End="0,42.7222178114785">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.7222178114785" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,15.5564214057392,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[E03 Invalid Sign]"
+          TopLeft="835.98179543723,437.999988218149">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81.999996284644"
+              Start="0,0"
+              End="0,74.499996284644">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,74.499996284644" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-36.02193359375,16.0613127741076,72.0438671875,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[E01 Invoice Totals]"
+          TopLeft="906.981795427296,414.66665494442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="131.533325137695,0"
+              Start="0,0"
+              End="124.033325137695,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="124.033325137695,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="20.8390844438475,5,82.35515625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Sales.Paths[Derived Column Output8]"
           TopLeft="63.8181824196467,700.313123065113">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -14846,88 +14926,20 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\Transform Sales\Exchange Rate"
-          TopLeft="404.770550880597,795.777765042252" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Lookup Match Output2]"
-          TopLeft="479.437217547264,745.555547230774">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,50.2222178114785"
-              Start="0,0"
-              End="0,42.7222178114785">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,42.7222178114785" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,15.5564214057392,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\Transform Sales\Add E07 Rate Error"
-          TopLeft="3.97364203763573E-08,796.666657626629" />
-        <EdgeLayout
-          Id="Package\Transform Sales.Paths[Lookup No Match Output2]"
-          TopLeft="404.770550880597,817.555544667774">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-234.103884174194,0"
-              Start="0,0"
-              End="-226.603884174194,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-226.603884174194,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-169.108328805847,5,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package\Transform Sales.Paths[Derived Column Output7]"
-          TopLeft="18.6666686932245,796.666657626629">
+          TopLeft="1183.84845389832,416.333321561416">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="1319.84844407348,-355.333336174488"
+              EndConnector="116.333325535059,0"
               Start="0,0"
-              End="1319.84844407348,-347.833336174488">
+              End="108.833325535059,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-304.62062021562" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-304.62062021562"
-                    Point2="0,-308.62062021562"
-                    Point3="4,-308.62062021562" />
-                  <mssgle:LineSegment
-                    End="1315.84844407348,-308.62062021562" />
-                  <mssgle:CubicBezierSegment
-                    Point1="1315.84844407348,-308.62062021562"
-                    Point2="1319.84844407348,-308.62062021562"
-                    Point3="1319.84844407348,-312.62062021562" />
-                  <mssgle:LineSegment
-                    End="1319.84844407348,-347.833336174488" />
+                    End="108.833325535059,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -14936,52 +14948,54 @@ where [refTable].[DuplicateNumber] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="166.666666666667,42.6666666666667"
-          Id="Package\Transform Sales\Calculate Amounts"
-          TopLeft="396.103884213931,877.77775783009" />
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Lookup Match Output3]"
-          TopLeft="479.437217547264,838.444431708919">
+          Id="Package\Transform Sales.Paths[Derived Column Output6]"
+          TopLeft="836.315128760629,344.666657666366">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,39.3333261211715"
+              EndConnector="0,50.6666638851165"
               Start="0,0"
-              End="0,31.8333261211715">
+              End="0,43.1666638851165">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.8333261211715" />
+                    End="0,43.1666638851165" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,10.1119755605857,96.3827734375,11.609375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="128,42.6666666666667"
-          Id="Package\Transform Sales\TRF_Sales"
-          TopLeft="415.437217547264,973.333314498266" />
         <EdgeLayout
-          Id="Package\Transform Sales.Paths[Derived Column Output8]"
-          TopLeft="479.437217547264,920.444424496757">
+          Id="Package\Transform Sales.Paths[Derived Column Output5]"
+          TopLeft="835.648462113831,562.666651169459">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,52.8888900015091"
+              EndConnector="-19.777777797646,89.7777753538556"
               Start="0,0"
-              End="0,45.3888900015091">
+              End="-19.777777797646,82.2777753538556">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,45.3888900015091" />
+                    End="0,49.2150523266806" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,49.2150523266806"
+                    Point2="0,53.2150523266806"
+                    Point3="-4,53.2150523266806" />
+                  <mssgle:LineSegment
+                    End="-15.777777797646,53.2150523266806" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.777777797646,53.2150523266806"
+                    Point2="-19.777777797646,53.2150523266806"
+                    Point3="-19.777777797646,57.2150523266806" />
+                  <mssgle:LineSegment
+                    End="-19.777777797646,82.2777753538556" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -14993,6 +15007,29 @@ where [refTable].[DuplicateNumber] = ?</property>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Sales\Map Duplicate Customer">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Transform Sales\EXT_invoices + lines">
     <Properties>
@@ -15015,6 +15052,42 @@ where [refTable].[DuplicateNumber] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
+    design-time-name="Package\Transform Sales\TRF_Sales">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Sales\Exchange Rate">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Transform Sales\ERR_invoices_lines">
     <Properties>
       <Property>
@@ -15028,12 +15101,12 @@ where [refTable].[DuplicateNumber] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Transform Sales\Map Duplicate Customer">
+    design-time-name="Package\Transform Sales\Map Currency">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -15043,7 +15116,7 @@ where [refTable].[DuplicateNumber] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -15056,7 +15129,7 @@ where [refTable].[DuplicateNumber] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -15066,69 +15139,10 @@ where [refTable].[DuplicateNumber] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Sales\Map Currency">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Sales\Exchange Rate">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Transform Sales\TRF_Sales">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
