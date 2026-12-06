@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="39"
-  DTS:VersionGUID="{C9DCEF44-FA78-4642-8510-677AA3B263E8}">
+  DTS:VersionBuild="51"
+  DTS:VersionGUID="{FFDA4E31-ABB0-41CA-B7D2-C9E87967CD64}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1313,6 +1313,568 @@ FROM dbo.customers</property>
               endId="Package\Extract Customers\EXT_customers.Inputs[OLE DB Destination Input]"
               name="OLE DB Source Output"
               startId="Package\Extract Customers\Customers.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Employees"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1AA01A40-7B2B-42D3-A88C-0562DAE9250D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Employees"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Employees\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EXT_employees]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Employees\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[number]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="code"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[code]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[code]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="group"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[group]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[group]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[departament]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="departament"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departament]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[departament]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[chief]"
+                      cachedDataType="numeric"
+                      cachedName="chief"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[chief]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[chief]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="code" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="group" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departament]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="departament" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[chief]"
+                      dataType="numeric"
+                      name="chief"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Employees\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Employees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Employees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Employees\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT number, code, name, [group], departament, chief,
+       create_date, create_time, last_update_date, last_update_time
+FROM dbo.employees</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Employees\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{39D76D9E-7267-432E-B974-07D8A9E4E306}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[number]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[number]"
+                      name="number"
+                      precision="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[code]"
+                      length="20"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[code]"
+                      name="code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="30"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[group]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[group]"
+                      length="20"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[group]"
+                      name="group"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[departament]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[departament]"
+                      length="20"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[departament]"
+                      name="departament"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[chief]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[chief]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[chief]"
+                      name="chief"
+                      precision="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="code" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="group" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[departament]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="departament" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[chief]"
+                      dataType="numeric"
+                      name="chief"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[number]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[number]"
+                      name="number"
+                      precision="6" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[code]"
+                      name="code" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[group]"
+                      name="group" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[departament]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[departament]"
+                      name="departament" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[chief]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[chief]"
+                      name="chief"
+                      precision="6" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Employees.Paths[OLE DB Source Output]"
+              endId="Package\Extract Employees\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Employees\OLE DB Source.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -3125,6 +3687,1196 @@ WHERE invoice_stamp_id IN (SELECT invoice_stamp_id FROM dbo.invoices WHERE last_
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Extract Products"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{21302C9A-4BBC-4128-AE17-A7AD7F37A2BC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Products"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Products\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EXT_products]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Products\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[reference]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="reference"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reference]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[reference]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="designation"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[designation]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[designation]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[family]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="family"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[family]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[family]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[category]"
+                      cachedDataType="i4"
+                      cachedName="category"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[category]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[category]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[supplyer]"
+                      cachedDataType="numeric"
+                      cachedName="supplyer"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[supplyer]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[supplyer]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[vat_rate]"
+                      cachedDataType="numeric"
+                      cachedName="vat_rate"
+                      cachedPrecision="2"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[vat_rate]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[vat_rate]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[classification]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="classification"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[classification]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[classification]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="reference" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="designation" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="family" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[category]"
+                      dataType="i4"
+                      name="category" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[supplyer]"
+                      dataType="numeric"
+                      name="supplyer"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[vat_rate]"
+                      dataType="numeric"
+                      name="vat_rate"
+                      precision="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="classification" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Products\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Products\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Products\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT reference, designation, family, category, supplyer, vat_rate,
+       classification, create_date, create_time, last_update_date, last_update_time
+FROM dbo.products</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Products\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{39D76D9E-7267-432E-B974-07D8A9E4E306}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[reference]"
+                      length="18"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[reference]"
+                      name="reference"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[designation]"
+                      length="60"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[designation]"
+                      name="designation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[family]"
+                      length="18"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[family]"
+                      name="family"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[category]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[category]"
+                      name="category"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[supplyer]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[supplyer]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[supplyer]"
+                      name="supplyer"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[vat_rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[vat_rate]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[vat_rate]"
+                      name="vat_rate"
+                      precision="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[classification]"
+                      length="20"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[classification]"
+                      name="classification"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="reference" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="designation" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="family" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category]"
+                      dataType="i4"
+                      name="category" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[supplyer]"
+                      dataType="numeric"
+                      name="supplyer"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[vat_rate]"
+                      dataType="numeric"
+                      name="vat_rate"
+                      precision="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="classification" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[reference]"
+                      name="reference" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[designation]"
+                      name="designation" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[family]"
+                      name="family" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category]"
+                      dataType="i4"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category]"
+                      name="category" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[supplyer]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[supplyer]"
+                      name="supplyer"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[vat_rate]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[vat_rate]"
+                      name="vat_rate"
+                      precision="2" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[classification]"
+                      name="classification" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Products.Paths[OLE DB Source Output]"
+              endId="Package\Extract Products\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Products\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Suppliers"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8E760C45-7704-41C6-976C-13E965FC02AA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Suppliers"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Suppliers\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EXT_suplliers]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Suppliers\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[number]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[taxpayer_number]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[city]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="city"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[city]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[zip_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="zip_code"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[zip_code]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[zone]"
+                      cachedDataType="numeric"
+                      cachedName="zone"
+                      cachedPrecision="5"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[zone]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="type"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[type]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="zip_code" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      dataType="numeric"
+                      name="zone"
+                      precision="5" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Suppliers\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Suppliers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Suppliers\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Suppliers\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT number, name, taxpayer_number, city, zip_code, zone, type,
+       create_date, create_time, last_update_date, last_update_time
+FROM dbo.suplliers</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Suppliers\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{39D76D9E-7267-432E-B974-07D8A9E4E306}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[number]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[number]"
+                      name="number"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="55"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                      length="20"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                      name="taxpayer_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                      length="43"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[zip_code]"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[zip_code]"
+                      name="zip_code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[zone]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[zone]"
+                      name="zone"
+                      precision="5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                      length="20"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[type]"
+                      name="type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="zip_code" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                      dataType="numeric"
+                      name="zone"
+                      precision="5" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[number]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[number]"
+                      name="number"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                      name="taxpayer_number" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[city]"
+                      name="city" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[zip_code]"
+                      name="zip_code" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[zone]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[zone]"
+                      name="zone"
+                      precision="5" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[type]"
+                      name="type" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Suppliers.Paths[OLE DB Source Output]"
+              endId="Package\Extract Suppliers\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Suppliers\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Extract Zones"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
@@ -4397,7 +6149,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="165.333333333334,42.6666666666667"
           Id="Package\Extract Categories"
@@ -4422,6 +6174,17 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
           Size="165.333333333334,42.6666666666667"
           Id="Package\Extract Zones"
           TopLeft="177.575885052992,285.164272116594" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Foreach Exchange Rate File\Load Exchange Rates"
+          TopLeft="33.778804809573,33.0833198984468" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="242,128"
+          Size="242,170.666666666667"
+          Id="Package\Foreach Exchange Rate File"
+          TopLeft="892.788421627709,208.499990057946" />
         <NodeLayout
           Size="194.666666666667,42.6666666666667"
           Id="Package\Get Last Extraction Date"
@@ -4567,16 +6330,17 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="180,42.6666666666667"
-          Id="Package\Foreach Exchange Rate File\Load Exchange Rates"
-          TopLeft="33.778804809573,33.0833198984468" />
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="242,127.333333333334"
-          Size="242,170.666666666667"
-          Id="Package\Foreach Exchange Rate File"
-          TopLeft="892.788421627709,208.499990057946" />
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\Extract Products"
+          TopLeft="176.874992093071,458.249978148937" />
+        <NodeLayout
+          Size="167.333333333334,42"
+          Id="Package\Extract Suppliers"
+          TopLeft="176.249992121011,514.499976134303" />
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Extract Employees"
+          TopLeft="176.874992093071,568.583326979478" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -4584,7 +6348,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
     design-time-name="Package\Extract Categories">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="152,42.6666666666667"
           Id="Package\Extract Categories\EXT_categories"
@@ -4612,9 +6376,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -4650,7 +6412,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
     design-time-name="Package\Extract Customers">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="129.333333333334,42.6666666666667"
           Id="Package\Extract Customers\Customers"
@@ -4678,9 +6440,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -4972,39 +6732,21 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="222.666666666667,42.6666666666667"
+          Id="Package\Foreach Exchange Rate File\Load Exchange Rates\Exchange Rate Already Exists?"
+          TopLeft="619.999972283841,343.199983634949" />
+        <NodeLayout
           Size="117.333333333334,42.6666666666667"
           Id="Package\Foreach Exchange Rate File\Load Exchange Rates\ECB File"
           TopLeft="667.374970970676,142.349993212223" />
         <NodeLayout
+          Size="164,42"
+          Id="Package\Foreach Exchange Rate File\Load Exchange Rates\SA_ExchangeRate"
+          TopLeft="646.249971110375,443.316645559471" />
+        <NodeLayout
           Size="189.333333333334,42.6666666666667"
           Id="Package\Foreach Exchange Rate File\Load Exchange Rates\Add RateToEUR Source"
           TopLeft="631.374970970676,246.349988253117" />
-        <EdgeLayout
-          Id="Package\Foreach Exchange Rate File\Load Exchange Rates.Paths[Flat File Source Output]"
-          TopLeft="726.041637637343,185.01665987889">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,61.3333283742271"
-              Start="0,0"
-              End="0,53.8333283742271">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,53.8333283742271" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="222.666666666667,42.6666666666667"
-          Id="Package\Foreach Exchange Rate File\Load Exchange Rates\Exchange Rate Already Exists?"
-          TopLeft="619.999972283841,343.199983634949" />
         <EdgeLayout
           Id="Package\Foreach Exchange Rate File\Load Exchange Rates.Paths[Derived Column Output]"
           TopLeft="728.687471627259,289.016654919784">
@@ -5024,13 +6766,11 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="164,42"
-          Id="Package\Foreach Exchange Rate File\Load Exchange Rates\SA_ExchangeRate"
-          TopLeft="646.249971110375,443.316645559471" />
         <EdgeLayout
           Id="Package\Foreach Exchange Rate File\Load Exchange Rates.Paths[Lookup No Match Output]"
           TopLeft="729.791638363775,385.866650301616">
@@ -5055,6 +6795,30 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Exchange Rate File\Load Exchange Rates.Paths[Flat File Source Output]"
+          TopLeft="726.041637637343,185.01665987889">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61.3333283742271"
+              Start="0,0"
+              End="0,53.8333283742271">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.8333283742271" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -5064,7 +6828,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -5074,7 +6838,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -5083,6 +6847,183 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Foreach Exchange Rate File\Load Exchange Rates\SA_ExchangeRate">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Products">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Extract Products\OLE DB Source"
+          TopLeft="302.999990969897,121.999996364117" />
+        <NodeLayout
+          Size="175.333333333334,42.6666666666667"
+          Id="Package\Extract Products\OLE DB Destination"
+          TopLeft="289.999991357327,217.999993503094" />
+        <EdgeLayout
+          Id="Package\Extract Products.Paths[OLE DB Source Output]"
+          TopLeft="377.999991163612,164.666663030783">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.3333304723104"
+              Start="0,0"
+              End="0,45.8333304723104">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.8333304723104" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Products\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Products\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Suppliers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Extract Suppliers\OLE DB Source"
+          TopLeft="306.999990850687,148.999995559454" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Extract Suppliers\OLE DB Destination"
+          TopLeft="303.999990940094,226.999993234873" />
+        <EdgeLayout
+          Id="Package\Extract Suppliers.Paths[OLE DB Source Output]"
+          TopLeft="386.166657562057,191.666662226121">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.3333310087522"
+              Start="0,0"
+              End="0,27.8333310087522">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8333310087522" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Suppliers\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Suppliers\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Employees">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Extract Employees\OLE DB Source"
+          TopLeft="349.999989569187,117.999996483326" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Extract Employees\OLE DB Destination"
+          TopLeft="344.999989718199,198.999994069338" />
+        <EdgeLayout
+          Id="Package\Extract Employees.Paths[OLE DB Source Output]"
+          TopLeft="428.16665631036,160.666663149993">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.3333309193452"
+              Start="0,0"
+              End="0,30.8333309193452">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.8333309193452" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Employees\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Employees\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
