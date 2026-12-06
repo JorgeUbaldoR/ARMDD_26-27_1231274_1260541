@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="37"
-  DTS:VersionGUID="{700E8373-EAB4-4FDB-B44A-0C315121EC54}">
+  DTS:VersionBuild="38"
+  DTS:VersionGUID="{724CE9DF-789D-446E-83EC-C4169E6530C1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -13371,21 +13371,21 @@ where [refTable].[DuplicateNumber] = ?</property>
         <NodeLayout
           Size="156,42.6666666666667"
           Id="Package\Transform Sales"
-          TopLeft="644.374971194194,438.099979109765" />
+          TopLeft="644.374971194194,417.949980070592" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="723.111082798906,368.316651138465">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,69.7833279712997"
+              EndConnector="0,49.6333289321265"
               Start="0,0"
-              End="0,62.2833279712997">
+              End="0,42.1333289321265">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,62.2833279712997" />
+                    End="0,42.1333289321265" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
