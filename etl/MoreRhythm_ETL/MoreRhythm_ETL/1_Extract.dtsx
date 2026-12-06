@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="37"
-  DTS:VersionGUID="{07C7E863-F42B-4CE6-8442-74C17FAB1DB1}">
+  DTS:VersionBuild="39"
+  DTS:VersionGUID="{C9DCEF44-FA78-4642-8510-677AA3B263E8}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -4569,7 +4569,7 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
         <NodeLayout
           Size="180,42.6666666666667"
           Id="Package\Foreach Exchange Rate File\Load Exchange Rates"
-          TopLeft="40.6538045022364,29.8333200534189" />
+          TopLeft="33.778804809573,33.0833198984468" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
