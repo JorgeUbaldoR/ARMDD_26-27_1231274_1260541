@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="39"
-  DTS:VersionGUID="{8FC6E923-14E0-4319-93A1-1B8ECAE8DA21}">
+  DTS:VersionBuild="62"
+  DTS:VersionGUID="{4DB570B0-E6CA-4FF2-B7AF-B9A0EECB51DD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -4624,6 +4624,2419 @@ where [refTable].[code] = ?</property>
               endId="Package\Transform Customers\Lookup Zone.Inputs[Lookup Input]"
               name="Valid Name"
               startId="Package\Transform Customers\Valid Name?.Outputs[Valid Name]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transform Products"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{62A87C04-50CE-401B-B6FC-F62224C99CEF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transform Products"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transform Products\Add E08 Error"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add E08 Error"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Add E08 Error.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transform Products\Add E08 Error.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,20,1252)"E08"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,20,1252)"E08"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="255"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorDescription]"
+                      name="ErrorDescription"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,255,1252)"Produto sem designação, família ou categoria"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,255,1252)"Produto sem designação, família ou categoria"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorDate]"
+                      name="ErrorDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transform Products\Add E08 Error.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Apply Designation Correction"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Apply Designation Correction"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Apply Designation Correction.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Apply Designation Correction.Inputs[Derived Column Input].Columns[Designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Designation"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,60,1252)([ISNULL](#{Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output].Columns[DesignationCorrected]}) ? #{Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]} : #{Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output].Columns[DesignationCorrected]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,60,1252)(ISNULL(DesignationCorrected) ? Designation : DesignationCorrected)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Transform Products\Apply Designation Correction.Inputs[Derived Column Input].Columns[DesignationCorrected]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="DesignationCorrected"
+                      lineageId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output].Columns[DesignationCorrected]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transform Products\Apply Designation Correction.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transform Products\Apply Designation Correction.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Clean Product"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Clean Product"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Clean Product.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Clean Product.Inputs[Derived Column Input].Columns[reference]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="reference"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[reference]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Clean Product.Inputs[Derived Column Input].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="designation"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Clean Product.Inputs[Derived Column Input].Columns[vat_rate]"
+                      cachedDataType="numeric"
+                      cachedName="vat_rate"
+                      cachedPrecision="2"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[vat_rate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Clean Product.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transform Products\Clean Product.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[ProductReference]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="18"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[ProductReference]"
+                      name="ProductReference"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,18,1252)[RTRIM](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[reference]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,18,1252)RTRIM(reference)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="60"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]"
+                      name="Designation"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,60,1252)[RTRIM](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,60,1252)RTRIM(designation)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[VatRate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[VatRate]"
+                      name="VatRate"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,5,2)#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[vat_rate]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,5,2)vat_rate</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Clean Product.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transform Products\Clean Product.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Clean Product.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Clean Product.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\ERR_products"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="ERR_products"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[ERR_products]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\ERR_products.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[reference]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="reference"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[reference]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[reference]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[family]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="family"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[family]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[category]"
+                      cachedDataType="i4"
+                      cachedName="category"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[category]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[supplyer]"
+                      cachedDataType="numeric"
+                      cachedName="supplyer"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[supplyer]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[supplyer]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[vat_rate]"
+                      cachedDataType="numeric"
+                      cachedName="vat_rate"
+                      cachedPrecision="2"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[vat_rate]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[vat_rate]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[classification]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="classification"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[classification]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[create_date]"
+                      cachedDataType="dbDate"
+                      cachedName="create_date"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[create_date]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[create_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="create_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[create_time]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                      cachedDataType="dbDate"
+                      cachedName="last_update_date"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                      cachedDataType="dbTime2"
+                      cachedName="last_update_time"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[Designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Designation"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[designation]"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[ErrorCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[ErrorDescription]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ErrorDescription"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDescription]"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorDescription]" />
+                    <inputColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].Columns[ErrorDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ErrorDate"
+                      externalMetadataColumnId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDate]"
+                      lineageId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output].Columns[ErrorDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorID]"
+                      dataType="i4"
+                      name="ErrorID" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="reference" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="designation" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="family" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[category]"
+                      dataType="i4"
+                      name="category" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[supplyer]"
+                      dataType="numeric"
+                      name="supplyer"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[vat_rate]"
+                      dataType="numeric"
+                      name="vat_rate"
+                      precision="2" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="classification" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ErrorDescription" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDate]"
+                      dataType="dbTimeStamp"
+                      name="ErrorDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\ERR_products.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\ERR_products.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\ERR_products.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\ERR_products.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\ERR_products.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\EXT_products"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="EXT_products"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EXT_products]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\EXT_products.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[reference]"
+                      length="18"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[reference]"
+                      name="reference"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[designation]"
+                      length="60"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]"
+                      name="designation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[family]"
+                      length="18"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]"
+                      name="family"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[category]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]"
+                      name="category"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[supplyer]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[supplyer]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[supplyer]"
+                      name="supplyer"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[vat_rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[vat_rate]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[vat_rate]"
+                      name="vat_rate"
+                      precision="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[classification]"
+                      length="20"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]"
+                      name="classification"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[create_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[create_date]"
+                      name="create_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                      name="last_update_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="reference" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="designation" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="family" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[category]"
+                      dataType="i4"
+                      name="category" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[supplyer]"
+                      dataType="numeric"
+                      name="supplyer"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[vat_rate]"
+                      dataType="numeric"
+                      name="vat_rate"
+                      precision="2" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="classification" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                      dataType="dbDate"
+                      name="create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                      dataType="dbTime2"
+                      name="create_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                      dataType="dbDate"
+                      name="last_update_date" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                      dataType="dbTime2"
+                      name="last_update_time"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[reference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[reference]"
+                      name="reference" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[designation]"
+                      name="designation" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[family]"
+                      name="family" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[category]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[category]"
+                      name="category" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[supplyer]"
+                      dataType="numeric"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[supplyer]"
+                      name="supplyer"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[vat_rate]"
+                      dataType="numeric"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[vat_rate]"
+                      name="vat_rate"
+                      precision="2" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[classification]"
+                      name="classification" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                      name="create_date" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                      name="create_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      dataType="dbDate"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                      name="last_update_date" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      dataType="dbTime2"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                      name="last_update_time"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Lookup Category"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Category"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Code, CAST(Category AS varchar(35)) AS Category
+FROM dbo.EXT_categories</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Code, CAST(Category AS varchar(35)) AS Category
+FROM dbo.EXT_categories) [refTable]
+where [refTable].[Code] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Code" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Category" dataType="DT_STR" length="35" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\Lookup Category.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Lookup Category.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Lookup Category.Inputs[Lookup Input].Columns[category]"
+                      cachedDataType="i4"
+                      cachedName="category"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Code</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Lookup Category.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Category.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="35"
+                      lineageId="Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]"
+                      name="CategoryName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Category</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Category.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Category.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Category.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Transform Products\Lookup Category.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Category.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Category.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Category.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Category.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Lookup Category Correction"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Category Correction"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(WrongValue AS varchar(35)) AS WrongValue,
+       CAST(CorrectValue AS varchar(35)) AS CorrectValue
+FROM dbo.MAP_Correction
+WHERE TableName = 'categories' AND ColumnName = 'Category'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CAST(WrongValue AS varchar(35)) AS WrongValue,
+       CAST(CorrectValue AS varchar(35)) AS CorrectValue
+FROM dbo.MAP_Correction
+WHERE TableName = 'categories' AND ColumnName = 'Category') [refTable]
+where [refTable].[WrongValue] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="WrongValue" dataType="DT_STR" length="35" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CorrectValue" dataType="DT_STR" length="35" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\Lookup Category Correction.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Lookup Category Correction.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Lookup Category Correction.Inputs[Lookup Input].Columns[CategoryName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="35"
+                      cachedName="CategoryName"
+                      lineageId="Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">WrongValue</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Category Correction.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output].Columns[CategoryCorrected]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="35"
+                      lineageId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output].Columns[CategoryCorrected]"
+                      name="CategoryCorrected"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CorrectValue</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Category Correction.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Transform Products\Lookup Category Correction.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Lookup Designation Correction"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Designation Correction"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(WrongValue AS varchar(60)) AS WrongValue,
+       CAST(CorrectValue AS varchar(60)) AS CorrectValue
+FROM dbo.MAP_Correction
+WHERE TableName = 'products' AND ColumnName = 'designation'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CAST(WrongValue AS varchar(60)) AS WrongValue,
+       CAST(CorrectValue AS varchar(60)) AS CorrectValue
+FROM dbo.MAP_Correction
+WHERE TableName = 'products' AND ColumnName = 'designation') [refTable]
+where [refTable].[WrongValue] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="WrongValue" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CorrectValue" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\Lookup Designation Correction.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Lookup Designation Correction.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Lookup Designation Correction.Inputs[Lookup Input].Columns[Designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Designation"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">WrongValue</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Designation Correction.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output].Columns[DesignationCorrected]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="60"
+                      lineageId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output].Columns[DesignationCorrected]"
+                      name="DesignationCorrected"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CorrectValue</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Designation Correction.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Transform Products\Lookup Designation Correction.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Lookup Family"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Family"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(reference AS varchar(18)) AS reference,
+       CAST(name AS varchar(60)) AS name,
+       CAST(classification AS varchar(20)) AS classification
+FROM dbo.EXT_families</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CAST(reference AS varchar(18)) AS reference,
+       CAST(name AS varchar(60)) AS name,
+       CAST(classification AS varchar(20)) AS classification
+FROM dbo.EXT_families) [refTable]
+where [refTable].[reference] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="reference" dataType="DT_STR" length="18" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="name" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="classification" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\Lookup Family.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Lookup Family.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Lookup Family.Inputs[Lookup Input].Columns[family]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="family"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">reference</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Family.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="60"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]"
+                      name="FamilyName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">name</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyClassification]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="20"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyClassification]"
+                      name="FamilyClassification"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">classification</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Family.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Family.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Family.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Transform Products\Lookup Family.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Lookup Family Correction"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Family Correction"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(WrongValue AS varchar(60)) AS WrongValue,
+       CAST(CorrectValue AS varchar(60)) AS CorrectValue
+FROM dbo.MAP_Correction
+WHERE TableName = 'families' AND ColumnName = 'name'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CAST(WrongValue AS varchar(60)) AS WrongValue,
+       CAST(CorrectValue AS varchar(60)) AS CorrectValue
+FROM dbo.MAP_Correction
+WHERE TableName = 'families' AND ColumnName = 'name') [refTable]
+where [refTable].[WrongValue] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="WrongValue" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CorrectValue" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\Lookup Family Correction.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Lookup Family Correction.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Lookup Family Correction.Inputs[Lookup Input].Columns[FamilyName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="FamilyName"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">WrongValue</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Family Correction.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output].Columns[FamilyNameCorrected]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="60"
+                      lineageId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output].Columns[FamilyNameCorrected]"
+                      name="FamilyNameCorrected"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CorrectValue</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Transform Products\Lookup Family Correction.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Transform Products\Lookup Family Correction.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Set Category"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Category"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Set Category.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Set Category.Inputs[Derived Column Input].Columns[CategoryName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="35"
+                      cachedName="CategoryName"
+                      lineageId="Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Set Category.Inputs[Derived Column Input].Columns[CategoryCorrected]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="35"
+                      cachedName="CategoryCorrected"
+                      lineageId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output].Columns[CategoryCorrected]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Set Category.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transform Products\Set Category.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Set Category.Outputs[Derived Column Output].Columns[Category]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="35"
+                      lineageId="Package\Transform Products\Set Category.Outputs[Derived Column Output].Columns[Category]"
+                      name="Category"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,35,1252)(![ISNULL](#{Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output].Columns[CategoryCorrected]}) ? (DT_WSTR,35)#{Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output].Columns[CategoryCorrected]} : (![ISNULL](#{Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]}) ? (DT_WSTR,35)#{Package\Transform Products\Lookup Category.Outputs[Lookup Match Output].Columns[CategoryName]} : "Desconhecido"))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,35,1252)(!ISNULL(CategoryCorrected) ? (DT_WSTR,35)CategoryCorrected : (!ISNULL(CategoryName) ? (DT_WSTR,35)CategoryName : "Desconhecido"))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Set Category.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transform Products\Set Category.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Set Category.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Set Category.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Set Category.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Set Category.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Set Family and Classification"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Family and Classification"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input].Columns[classification]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="classification"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input].Columns[FamilyName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="FamilyName"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input].Columns[FamilyClassification]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="FamilyClassification"
+                      lineageId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyClassification]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input].Columns[FamilyNameCorrected]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="FamilyNameCorrected"
+                      lineageId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output].Columns[FamilyNameCorrected]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output].Columns[Family]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="60"
+                      lineageId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output].Columns[Family]"
+                      name="Family"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,60,1252)(![ISNULL](#{Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output].Columns[FamilyNameCorrected]}) ? (DT_WSTR,60)#{Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output].Columns[FamilyNameCorrected]} : (![ISNULL](#{Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]}) ? (DT_WSTR,60)#{Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyName]} : "Desconhecido"))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,60,1252)(!ISNULL(FamilyNameCorrected) ? (DT_WSTR,60)FamilyNameCorrected : (!ISNULL(FamilyName) ? (DT_WSTR,60)FamilyName : "Desconhecido"))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output].Columns[Classification]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output].Columns[Classification]"
+                      name="Classification"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,20,1252)(![ISNULL](#{Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyClassification]}) &amp;&amp; [LEN]([LTRIM]([RTRIM](#{Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyClassification]}))) &gt; 0 ? (DT_WSTR,20)[LTRIM]([RTRIM](#{Package\Transform Products\Lookup Family.Outputs[Lookup Match Output].Columns[FamilyClassification]})) : (![ISNULL](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]}) &amp;&amp; [LEN]([LTRIM]([RTRIM](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]}))) &gt; 0 ? (DT_WSTR,20)[LTRIM]([RTRIM](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[classification]})) : "Não classificado"))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,20,1252)(!ISNULL(FamilyClassification) &amp;&amp; LEN(LTRIM(RTRIM(FamilyClassification))) &gt; 0 ? (DT_WSTR,20)LTRIM(RTRIM(FamilyClassification)) : (!ISNULL(classification) &amp;&amp; LEN(LTRIM(RTRIM(classification))) &gt; 0 ? (DT_WSTR,20)LTRIM(RTRIM(classification)) : "Não classificado"))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\TRF_Product"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="TRF_Product"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[TRF_Product]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform Products\TRF_Product.Connections[OleDbConnection]"
+                  connectionManagerID="{F787A1E8-FF19-45A6-8CF9-DFAE12E1DCDB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MoreRhythm_SA]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].Columns[ProductReference]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="ProductReference"
+                      externalMetadataColumnId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[ProductReference]"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[ProductReference]" />
+                    <inputColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].Columns[Designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Designation"
+                      externalMetadataColumnId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Designation]"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[Designation]" />
+                    <inputColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].Columns[VatRate]"
+                      cachedDataType="numeric"
+                      cachedName="VatRate"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[VatRate]"
+                      lineageId="Package\Transform Products\Clean Product.Outputs[Derived Column Output].Columns[VatRate]" />
+                    <inputColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].Columns[Family]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Family"
+                      externalMetadataColumnId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Family]"
+                      lineageId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output].Columns[Family]" />
+                    <inputColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].Columns[Classification]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Classification"
+                      externalMetadataColumnId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Classification]"
+                      lineageId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output].Columns[Classification]" />
+                    <inputColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].Columns[Category]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="35"
+                      cachedName="Category"
+                      externalMetadataColumnId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      lineageId="Package\Transform Products\Set Category.Outputs[Derived Column Output].Columns[Category]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[ProductReference]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="ProductReference" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Designation]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Designation" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Family]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Family" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Classification]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Classification" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="35"
+                      name="Category" />
+                    <externalMetadataColumn
+                      refId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input].ExternalColumns[VatRate]"
+                      dataType="numeric"
+                      name="VatRate"
+                      precision="5"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\TRF_Product.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\TRF_Product.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\TRF_Product.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\TRF_Product.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\TRF_Product.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform Products\Valid Product?"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Valid Product?"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input].Columns[designation]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="designation"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input].Columns[family]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="family"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]" />
+                    <inputColumn
+                      refId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input].Columns[category]"
+                      cachedDataType="i4"
+                      cachedName="category"
+                      lineageId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform Products\Valid Product?.Outputs[Invalid Product]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Invalid Product"
+                  synchronousInputId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]}) || [LEN]([LTRIM]([RTRIM](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[designation]}))) == 0 || [ISNULL](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]}) || [LEN]([LTRIM]([RTRIM](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[family]}))) == 0 || [ISNULL](#{Package\Transform Products\EXT_products.Outputs[OLE DB Source Output].Columns[category]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(designation) || LEN(LTRIM(RTRIM(designation))) == 0 || ISNULL(family) || LEN(LTRIM(RTRIM(family))) == 0 || ISNULL(category)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Valid Product?.Outputs[Valid Product]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Valid Product"
+                  synchronousInputId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform Products\Valid Product?.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform Products\Valid Product?.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Valid Product?.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform Products\Valid Product?.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform Products\Valid Product?.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transform Products.Paths[Derived Column Output]"
+              endId="Package\Transform Products\Valid Product?.Inputs[Conditional Split Input]"
+              name="Derived Column Output"
+              startId="Package\Transform Products\Clean Product.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Derived Column Output1]"
+              endId="Package\Transform Products\ERR_products.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Transform Products\Add E08 Error.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Derived Column Output2]"
+              endId="Package\Transform Products\Lookup Family.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Transform Products\Apply Designation Correction.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Derived Column Output3]"
+              endId="Package\Transform Products\Lookup Category.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Transform Products\Set Family and Classification.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Derived Column Output4]"
+              endId="Package\Transform Products\TRF_Product.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Transform Products\Set Category.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Invalid Product]"
+              endId="Package\Transform Products\Add E08 Error.Inputs[Derived Column Input]"
+              name="Invalid Product"
+              startId="Package\Transform Products\Valid Product?.Outputs[Invalid Product]" />
+            <path
+              refId="Package\Transform Products.Paths[Lookup Match Output]"
+              endId="Package\Transform Products\Apply Designation Correction.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Transform Products\Lookup Designation Correction.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Lookup Match Output1]"
+              endId="Package\Transform Products\Lookup Family Correction.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Transform Products\Lookup Family.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Lookup Match Output2]"
+              endId="Package\Transform Products\Set Family and Classification.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Transform Products\Lookup Family Correction.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Lookup Match Output3]"
+              endId="Package\Transform Products\Lookup Category Correction.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Transform Products\Lookup Category.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Lookup Match Output4]"
+              endId="Package\Transform Products\Set Category.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Transform Products\Lookup Category Correction.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transform Products.Paths[OLE DB Source Output]"
+              endId="Package\Transform Products\Clean Product.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transform Products\EXT_products.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Transform Products.Paths[Valid Product]"
+              endId="Package\Transform Products\Lookup Designation Correction.Inputs[Lookup Input]"
+              name="Valid Product"
+              startId="Package\Transform Products\Valid Product?.Outputs[Valid Product]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -13294,10 +15707,18 @@ where [refTable].[DuplicateNumber] = ?</property>
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
       DTS:CreationName=""
-      DTS:DTSID="{AF3E7476-C686-4B46-8AD1-4A3F855B38AE}"
+      DTS:DTSID="{68D751D8-5E80-46C6-BA3E-CA742279AF9D}"
       DTS:From="Package\Remove Duplicate Customers"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Transform Products" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{14737599-823D-4E5A-A0D5-118C8BC89462}"
+      DTS:From="Package\Transform Products"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
       DTS:To="Package\Transform Sales" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
@@ -13311,7 +15732,7 @@ where [refTable].[DuplicateNumber] = ?</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="210.666666666667,42.6666666666667"
           Id="Package\Detect Duplicate Customers"
@@ -13319,15 +15740,19 @@ where [refTable].[DuplicateNumber] = ?</property>
         <NodeLayout
           Size="217.333333333334,42.6666666666667"
           Id="Package\Remove Duplicate Customers"
-          TopLeft="615.180527736951,325.649984471798" />
+          TopLeft="615.180527736951,324.999984502792" />
         <NodeLayout
           Size="181.333333333334,42.6666666666667"
           Id="Package\Transform Customers"
           TopLeft="633.180527736951,176.149991600514" />
         <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Transform Products"
+          TopLeft="636.87497152947,395.849981124403" />
+        <NodeLayout
           Size="156,42.6666666666667"
           Id="Package\Transform Sales"
-          TopLeft="644.374971194194,417.949980070592" />
+          TopLeft="641.249971333892,464.166644660633" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="723.847194403618,218.81665826718">
@@ -13352,18 +15777,18 @@ where [refTable].[DuplicateNumber] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="723.847194403618,293.566654702823">
+          TopLeft="723.847194403617,293.566654702823">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.0833297689757"
+              EndConnector="0,31.4333297999698"
               Start="0,0"
-              End="0,24.5833297689757">
+              End="0,23.9333297999698">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.5833297689757" />
+                    End="0,23.9333297999698" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13374,18 +15799,40 @@ where [refTable].[DuplicateNumber] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="723.111082798906,368.316651138465">
+          TopLeft="723.361082966544,367.666651169459">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.6333289321265"
+              EndConnector="0,28.1833299549434"
               Start="0,0"
-              End="0,42.1333289321265">
+              End="0,20.6833299549434">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.1333289321265" />
+                    End="0,20.6833299549434" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="721.062471431681,438.516647791069">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,25.6499968695638"
+              Start="0,0"
+              End="0,18.1499968695638">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.1499968695638" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13981,7 +16428,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14099,7 +16548,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14121,7 +16572,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14143,7 +16596,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -14246,6 +16701,396 @@ where [refTable].[DuplicateNumber] = ?</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Transform Customers\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Transform Products">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="144,42.6666666666667"
+          Id="Package\Transform Products\EXT_products"
+          TopLeft="315.999990582466,114.999996572733" />
+        <NodeLayout
+          Size="146.666666666667,42.6666666666667"
+          Id="Package\Transform Products\Valid Product?"
+          TopLeft="315.178562054144,273.764277590343" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transform Products\Add E08 Error"
+          TopLeft="316.428561998265,349.999989569187" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transform Products\ERR_products"
+          TopLeft="314.999990612269,420.714273176023" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transform Products\Clean Product"
+          TopLeft="316.999990552664,191.999994277954" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Derived Column Output]"
+          TopLeft="389.089276303404,234.666660944621">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.0976166457225"
+              Start="0,0"
+              End="0,31.5976166457225">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5976166457225" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[OLE DB Source Output]"
+          TopLeft="388.833323900899,157.6666632394">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.3333310385545"
+              Start="0,0"
+              End="0,26.8333310385545">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.8333310385545" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Invalid Product]"
+          TopLeft="388.803562026205,316.43094425701">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.5690453121771"
+              Start="0,0"
+              End="0,26.0690453121771">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.0690453121771" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-33.95798828125,8.16001093733857,67.9159765625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Derived Column Output1]"
+          TopLeft="388.380942971934,392.666656235854">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.0476169401684"
+              Start="0,0"
+              End="0,20.5476169401684">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.5476169401684" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="224,42.6666666666667"
+          Id="Package\Transform Products\Lookup Designation Correction"
+          TopLeft="579.999974071981,278.199986734391" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Valid Product]"
+          TopLeft="461.845228720811,297.3154654957">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="118.154745351169,0"
+              Start="0,0"
+              End="110.654745351169,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="110.654745351169,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="25.2828023630847,5,60.089140625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="216,42.6666666666667"
+          Id="Package\Transform Products\Apply Designation Correction"
+          TopLeft="583.749973904343,361.399982767105" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Lookup Match Output]"
+          TopLeft="691.874973988162,320.866653401057">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.5333293660482"
+              Start="0,0"
+              End="0,33.0333293660482">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.0333293660482" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,10.7119771830241,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="148,42.6666666666667"
+          Id="Package\Transform Products\Lookup Family"
+          TopLeft="610.624972702937,434.199979295731" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Derived Column Output2]"
+          TopLeft="688.18747330364,404.066649433772">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.1333298619588"
+              Start="0,0"
+              End="0,22.6333298619588">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6333298619588" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="198.666666666667,42.6666666666667"
+          Id="Package\Transform Products\Lookup Family Correction"
+          TopLeft="589.374973652886,512.849975545407" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Lookup Match Output1]"
+          TopLeft="686.666639844578,476.866645962398">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.9833295830095"
+              Start="0,0"
+              End="0,28.4833295830095">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4833295830095" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,8.43697729150477,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="213.333333333334,42.6666666666667"
+          Id="Package\Transform Products\Set Family and Classification"
+          TopLeft="577.499974183741,588.833310087523" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Lookup Match Output2]"
+          TopLeft="686.437473918313,555.516642212074">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.3166678754488"
+              Start="0,0"
+              End="0,25.8166678754488">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.8166678754488" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,7.10364643772442,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\Transform Products\Lookup Category"
+          TopLeft="606.874972870574,660.999979543687" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Derived Column Output3]"
+          TopLeft="685.187473527157,631.499976754189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.5000027894973"
+              Start="0,0"
+              End="0,22.0000027894973">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.0000027894973" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="210.666666666667,42.6666666666667"
+          Id="Package\Transform Products\Lookup Category Correction"
+          TopLeft="581.874973988162,741.399979047775" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Lookup Match Output3]"
+          TopLeft="686.708306762701,703.666646210353">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7333328374219"
+              Start="0,0"
+              End="0,30.2333328374219">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2333328374219" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,9.31197891871096,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="140,42.6666666666667"
+          Id="Package\Transform Products\Set Category"
+          TopLeft="615.624972479419,819.316644319694" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Lookup Match Output4]"
+          TopLeft="686.416639900457,784.066645714442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.2499986052521"
+              Start="0,0"
+              End="0,27.7499986052521">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.7499986052521" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,8.07031180262607,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="140,42.6666666666667"
+          Id="Package\Transform Products\TRF_Product"
+          TopLeft="615.749981950969,889.016662358443" />
+        <EdgeLayout
+          Id="Package\Transform Products.Paths[Derived Column Output4]"
+          TopLeft="685.687477215194,861.983310986361">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.0333513720822"
+              Start="0,0"
+              End="0,19.5333513720822">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5333513720822" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\EXT_products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\ERR_products">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -14381,7 +17226,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14415,7 +17262,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14437,7 +17286,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14471,7 +17322,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14493,7 +17346,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14539,7 +17394,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14561,7 +17418,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14583,7 +17442,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14605,7 +17466,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14639,7 +17502,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14673,7 +17538,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14923,7 +17790,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14945,7 +17814,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -14967,7 +17838,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -15001,7 +17874,9 @@ where [refTable].[DuplicateNumber] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -15143,6 +18018,134 @@ where [refTable].[DuplicateNumber] = ?</property>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\Lookup Designation Correction">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\Lookup Family">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\Lookup Family Correction">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\Lookup Category">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\Lookup Category Correction">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform Products\TRF_Product">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
