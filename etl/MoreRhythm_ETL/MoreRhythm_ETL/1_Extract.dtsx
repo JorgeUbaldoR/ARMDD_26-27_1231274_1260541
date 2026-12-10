@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="51"
-  DTS:VersionGUID="{FFDA4E31-ABB0-41CA-B7D2-C9E87967CD64}">
+  DTS:VersionBuild="52"
+  DTS:VersionGUID="{DF1A2150-6BB4-45FD-823B-979EE7892C83}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -1320,6 +1320,7 @@ FROM dbo.customers</property>
     <DTS:Executable
       DTS:refId="Package\Extract Employees"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{1AA01A40-7B2B-42D3-A88C-0562DAE9250D}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -3689,6 +3690,7 @@ WHERE invoice_stamp_id IN (SELECT invoice_stamp_id FROM dbo.invoices WHERE last_
     <DTS:Executable
       DTS:refId="Package\Extract Products"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{21302C9A-4BBC-4128-AE17-A7AD7F37A2BC}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -4279,6 +4281,7 @@ FROM dbo.products</property>
     <DTS:Executable
       DTS:refId="Package\Extract Suppliers"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{8E760C45-7704-41C6-976C-13E965FC02AA}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -6159,6 +6162,10 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
           Id="Package\Extract Customers"
           TopLeft="177.575885052992,227.964274844102" />
         <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Extract Employees"
+          TopLeft="176.874992093071,568.583326979478" />
+        <NodeLayout
           Size="165.333333333334,42.6666666666667"
           Id="Package\Extract Families"
           TopLeft="177.575885052992,343.664269327096" />
@@ -6170,6 +6177,14 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
           Size="181.333333333334,42.6666666666667"
           Id="Package\Extract Invoices Lines"
           TopLeft="637.857114342707,313.021413645404" />
+        <NodeLayout
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\Extract Products"
+          TopLeft="176.874992093071,458.249978148937" />
+        <NodeLayout
+          Size="167.333333333334,42"
+          Id="Package\Extract Suppliers"
+          TopLeft="176.249992121011,514.499976134303" />
         <NodeLayout
           Size="165.333333333334,42.6666666666667"
           Id="Package\Extract Zones"
@@ -6329,18 +6344,6 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="165.333333333334,42.6666666666667"
-          Id="Package\Extract Products"
-          TopLeft="176.874992093071,458.249978148937" />
-        <NodeLayout
-          Size="167.333333333334,42"
-          Id="Package\Extract Suppliers"
-          TopLeft="176.249992121011,514.499976134303" />
-        <NodeLayout
-          Size="168,42.6666666666667"
-          Id="Package\Extract Employees"
-          TopLeft="176.874992093071,568.583326979478" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -6464,6 +6467,65 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Employees">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Extract Employees\OLE DB Source"
+          TopLeft="349.999989569187,117.999996483326" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Extract Employees\OLE DB Destination"
+          TopLeft="344.999989718199,198.999994069338" />
+        <EdgeLayout
+          Id="Package\Extract Employees.Paths[OLE DB Source Output]"
+          TopLeft="428.16665631036,160.666663149993">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.3333309193452"
+              Start="0,0"
+              End="0,30.8333309193452">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.8333309193452" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Employees\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Employees\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -6661,6 +6723,124 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
+    design-time-name="Package\Extract Products">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Extract Products\OLE DB Source"
+          TopLeft="302.999990969897,121.999996364117" />
+        <NodeLayout
+          Size="175.333333333334,42.6666666666667"
+          Id="Package\Extract Products\OLE DB Destination"
+          TopLeft="289.999991357327,217.999993503094" />
+        <EdgeLayout
+          Id="Package\Extract Products.Paths[OLE DB Source Output]"
+          TopLeft="377.999991163612,164.666663030783">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.3333304723104"
+              Start="0,0"
+              End="0,45.8333304723104">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.8333304723104" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Products\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Products\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Suppliers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.666666666667,42.6666666666667"
+          Id="Package\Extract Suppliers\OLE DB Source"
+          TopLeft="306.999990850687,148.999995559454" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Extract Suppliers\OLE DB Destination"
+          TopLeft="303.999990940094,226.999993234873" />
+        <EdgeLayout
+          Id="Package\Extract Suppliers.Paths[OLE DB Source Output]"
+          TopLeft="386.166657562057,191.666662226121">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.3333310087522"
+              Start="0,0"
+              End="0,27.8333310087522">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8333310087522" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Suppliers\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Suppliers\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
     design-time-name="Package\Extract Zones">
     <LayoutInfo>
       <GraphLayout
@@ -6847,183 +7027,6 @@ where [refTable].[RateDate] = ? and [refTable].[CurrencyCode] = ?</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Foreach Exchange Rate File\Load Exchange Rates\SA_ExchangeRate">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Extract Products">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="150.666666666667,42.6666666666667"
-          Id="Package\Extract Products\OLE DB Source"
-          TopLeft="302.999990969897,121.999996364117" />
-        <NodeLayout
-          Size="175.333333333334,42.6666666666667"
-          Id="Package\Extract Products\OLE DB Destination"
-          TopLeft="289.999991357327,217.999993503094" />
-        <EdgeLayout
-          Id="Package\Extract Products.Paths[OLE DB Source Output]"
-          TopLeft="377.999991163612,164.666663030783">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,53.3333304723104"
-              Start="0,0"
-              End="0,45.8333304723104">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,45.8333304723104" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract Products\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract Products\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Extract Suppliers">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="150.666666666667,42.6666666666667"
-          Id="Package\Extract Suppliers\OLE DB Source"
-          TopLeft="306.999990850687,148.999995559454" />
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\Extract Suppliers\OLE DB Destination"
-          TopLeft="303.999990940094,226.999993234873" />
-        <EdgeLayout
-          Id="Package\Extract Suppliers.Paths[OLE DB Source Output]"
-          TopLeft="386.166657562057,191.666662226121">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,35.3333310087522"
-              Start="0,0"
-              End="0,27.8333310087522">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,27.8333310087522" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract Suppliers\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract Suppliers\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Extract Employees">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="150.666666666667,42.6666666666667"
-          Id="Package\Extract Employees\OLE DB Source"
-          TopLeft="349.999989569187,117.999996483326" />
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\Extract Employees\OLE DB Destination"
-          TopLeft="344.999989718199,198.999994069338" />
-        <EdgeLayout
-          Id="Package\Extract Employees.Paths[OLE DB Source Output]"
-          TopLeft="428.16665631036,160.666663149993">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,38.3333309193452"
-              Start="0,0"
-              End="0,30.8333309193452">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,30.8333309193452" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract Employees\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract Employees\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
