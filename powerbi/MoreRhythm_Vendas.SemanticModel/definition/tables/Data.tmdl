@@ -1,0 +1,231 @@
+table Data
+	lineageTag: af8deeea-c0e1-4369-9972-ccb7db7e56f6
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 061033d2-d869-4247-8de8-80d40dec4ede
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4909449f-e8ba-471d-9c77-9d3d85d91a17
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: c50e52ca-0055-45c3-8af9-c1171895767a
+			defaultHierarchy: LocalDateTable_bf07f411-0b93-4082-966d-21f05dbda392.'Date Hierarchy'
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ce77f05-cea7-48c3-8a20-a7c669a12981
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column Semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fb04c3e-5ef2-4d95-8a07-4f032dc572af
+		summarizeBy: none
+		sourceColumn: Semester
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column Quadrimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: d8183047-6d2c-4099-b73d-62acf5b9f531
+		summarizeBy: none
+		sourceColumn: FourMonthPeriod
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c72c968-2744-4fa4-96e6-2ee06d529644
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8a7bec60-9d9f-45f0-ac29-4cb2119bf4fe
+		summarizeBy: none
+		sourceColumn: Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês'
+		dataType: string
+		lineageTag: 79b89f25-5ece-496c-8e4a-d858b2172d00
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+		changedProperty = Name
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 01ce5bdc-6119-4db6-87ee-5468bd829e4e
+		summarizeBy: none
+		sourceColumn: WeekOfYear
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Dia do mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: e88af03f-249b-41fc-b528-0417f2f19185
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column DayOfWeek
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5fd96f0-e365-4831-a0d0-8aee460cdb58
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Dia da semana'
+		dataType: string
+		lineageTag: f992dd66-6304-4d32-bc26-9153a3e6c5cd
+		summarizeBy: none
+		sourceColumn: DayOfWeekName
+		sortByColumn: DayOfWeek
+
+		changedProperty = Name
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fim de semana'
+		dataType: string
+		lineageTag: 5e1c14f7-2560-4372-81a3-83bc1edf5219
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Último dia do mês'
+		dataType: string
+		lineageTag: a4af00c7-1549-4fbf-8874-a9de7b7afebd
+		summarizeBy: none
+		sourceColumn: IsLastDayOfMonth
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estação'
+		dataType: string
+		lineageTag: cd91f699-5aa1-4fa5-a33d-d69e54e4630d
+		summarizeBy: none
+		sourceColumn: Season
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Calendário'
+		lineageTag: 4287c652-bb4d-4a3d-8e71-479f5254dd86
+
+		level Ano
+			lineageTag: 7ae8fedc-2c48-49e2-8924-259601b0562e
+			column: Ano
+
+		level Semestre
+			lineageTag: 166de070-62eb-4bb8-b0a8-33a22a516916
+			column: Semestre
+
+		level Trimestre
+			lineageTag: 9888a95d-b19b-4c55-a766-5c24100abc06
+			column: Trimestre
+
+		level 'Mês'
+			lineageTag: c3ff5e6c-04da-47e4-b313-3021131c8975
+			column: 'Mês'
+
+		level Data
+			lineageTag: 660dca04-e653-405a-b807-01ff703c4ccc
+			column: Data
+
+	hierarchy 'Calendário (quadrimestres)'
+		lineageTag: 91c4f45f-fcda-4e01-b35e-d56d5e2f3515
+
+		level Ano
+			lineageTag: 1d130470-7e05-425a-b35c-8076cb39d541
+			column: Ano
+
+		level Quadrimestre
+			lineageTag: 4ca768bf-95c7-4da2-9206-4a5a16c0ebca
+			column: Quadrimestre
+
+		level 'Mês'
+			lineageTag: 14412574-9dd0-4328-9657-509191104574
+			column: 'Mês'
+
+	partition Data = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "DimDate"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

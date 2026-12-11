@@ -1,0 +1,88 @@
+relationship d2b827b4-9e4a-4b07-b20e-afbf8d958145
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Cliente.StartDate
+	toColumn: LocalDateTable_da7a3e5d-06ce-4700-a1ac-b53c90c9d304.Date
+
+relationship 07633bf5-970a-4abb-aca1-dee6ab765a68
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Cliente.EndDate
+	toColumn: LocalDateTable_8e2bfa1c-e1ea-4738-85b3-c2d661efdb34.Date
+
+relationship c50e52ca-0055-45c3-8af9-c1171895767a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Data.Data
+	toColumn: LocalDateTable_bf07f411-0b93-4082-966d-21f05dbda392.Date
+
+relationship 850aa410-ced0-4270-afe6-3ddf2e6a5b8d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Funcionário.StartDate
+	toColumn: LocalDateTable_ac143135-8475-4e2f-ae5b-dc68243d4f59.Date
+
+relationship 6680c1c8-4d03-48ba-a891-6e3b0e4a6b5a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Funcionário.EndDate
+	toColumn: LocalDateTable_b961c874-18f8-4f03-bfca-d22dd1d8beda.Date
+
+relationship 1f7ca637-cfa1-4f00-a7c0-73aec24b9fe0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Produto.StartDate
+	toColumn: LocalDateTable_a0b94ad1-471a-4982-87c2-cf7080e1abec.Date
+
+relationship 9240cced-d98d-4d54-b969-ff3cea9c7b22
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Produto.EndDate
+	toColumn: LocalDateTable_7ef36fcf-606c-4424-a705-e16ec09816a2.Date
+
+relationship f5df3ad5-39b8-460b-88aa-8633ece274f5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fornecedor.StartDate
+	toColumn: LocalDateTable_425588f8-8961-4ec5-8b04-70e9ca7189db.Date
+
+relationship 4b4b5020-65eb-4673-aefb-5e190c2c7f92
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fornecedor.EndDate
+	toColumn: LocalDateTable_39b91b73-2336-4772-817c-406f64a81478.Date
+
+relationship c00dac0c-404b-4403-a42c-13bdfadfa00d
+	fromColumn: Vendas.CurrencyKey
+	toColumn: Moeda.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7067fd48-d82b-4bdb-ae82-3fe6ab0fba68
+	fromColumn: Vendas.CustomerKey
+	toColumn: Cliente.CustomerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship e2033409-4bc5-45f2-ab92-9dfe87c73e45
+	fromColumn: Vendas.InvoiceDateKey
+	toColumn: Data.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8d583316-c616-4b0c-8f01-a7dd2f670d98
+	isActive: false
+	fromColumn: Vendas.PaymentDateKey
+	toColumn: Data.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d7275888-b384-490c-a3f0-e32e064443d0
+	fromColumn: Vendas.EmployeeKey
+	toColumn: Funcionário.EmployeeKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4a5c1d82-3f89-40fb-950b-1d70b98c6310
+	fromColumn: Vendas.ProductKey
+	toColumn: Produto.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship ce71f0cb-306c-40b5-9457-2fc3d9965ea5
+	fromColumn: Vendas.SupplierKey
+	toColumn: Fornecedor.SupplierKey
+
+	annotation PBI_IsFromSource = FS
+

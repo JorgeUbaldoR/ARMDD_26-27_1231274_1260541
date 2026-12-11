@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MoreRhythm_Vendas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ae34c97d-17ca-4a61-87ca-75e22f949135"
+  }
+}

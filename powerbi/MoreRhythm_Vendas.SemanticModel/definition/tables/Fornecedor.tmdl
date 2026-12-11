@@ -1,0 +1,199 @@
+table Fornecedor
+	lineageTag: f434c4d5-753b-425d-9164-e245140d8445
+
+	column SupplierKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e565757f-cf36-4e4d-885d-c64d5dea5461
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N.º de fornecedor'
+		dataType: double
+		lineageTag: 850f2063-7917-414e-b32d-7d4e56c72740
+		summarizeBy: none
+		sourceColumn: SupplierNumber
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fornecedor
+		dataType: string
+		lineageTag: b7a23796-d7a7-4303-b944-310c883bb410
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIF
+		dataType: string
+		lineageTag: 162dfe54-c85d-4d75-a1ae-b43fb5994d3a
+		summarizeBy: none
+		sourceColumn: TaxpayerNumber
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de fornecedor'
+		dataType: string
+		lineageTag: 2b2a3b84-6e1e-4567-b0ff-4daf8fc5672c
+		summarizeBy: none
+		sourceColumn: SupplierType
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de entidade'
+		dataType: string
+		lineageTag: 2ea5fe08-3681-4bd5-a978-368516243842
+		summarizeBy: none
+		sourceColumn: EntityType
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código postal'
+		dataType: string
+		lineageTag: ccd55c4b-3033-4d99-b327-5c46edcb8983
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: bf7cf1d3-6299-4ca8-87bd-a22c34719700
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localidade
+		dataType: string
+		lineageTag: 091c1dbf-15cf-490e-8471-eeced3f4e65f
+		summarizeBy: none
+		sourceColumn: Locality
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: fdc00e34-02d0-4387-bff0-7a9ec82deb55
+		summarizeBy: none
+		sourceColumn: Zone
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'País'
+		dataType: string
+		lineageTag: be7dfc9d-fb97-4e00-a5d2-6f54621b5036
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e721346d-ee77-46f3-ad94-87c4bbb44dc7
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: f5df3ad5-39b8-460b-88aa-8633ece274f5
+			defaultHierarchy: LocalDateTable_425588f8-8961-4ec5-8b04-70e9ca7189db.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e20fdc45-e880-4a31-9f74-61ec1a8d53fb
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 4b4b5020-65eb-4673-aefb-5e190c2c7f92
+			defaultHierarchy: LocalDateTable_39b91b73-2336-4772-817c-406f64a81478.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cc168c49-fa1d-4fdd-b270-164722320e3b
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Zona - Fornecedor'
+		lineageTag: fb00f726-ba25-4c3e-9f49-16ea9147bbcb
+
+		level Zona
+			lineageTag: c8d7586d-562b-491b-bfaf-65f659561231
+			column: Zona
+
+		level Fornecedor
+			lineageTag: f44fa251-f597-4ec8-842b-6411095591fc
+			column: Fornecedor
+
+	hierarchy 'Tipo de entidade - Fornecedor'
+		lineageTag: 1e03b935-6091-4512-b5b6-3f84ff156a62
+
+		level 'Tipo de entidade'
+			lineageTag: 01a854f5-9331-4d8e-8433-e019458462ea
+			column: 'Tipo de entidade'
+
+		level Fornecedor
+			lineageTag: c4716e41-7b1e-476a-be64-ad30369630fe
+			column: Fornecedor
+
+	partition Fornecedor = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "DimSupplier"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

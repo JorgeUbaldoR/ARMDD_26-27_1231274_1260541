@@ -1,0 +1,199 @@
+table Funcionário
+	lineageTag: ec4ecc5d-5da4-451c-9f8c-665c90abd723
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8300699-6865-4aa5-b595-537739296b70
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N.º de funcionário'
+		dataType: double
+		isHidden
+		lineageTag: b2d464ab-bded-4ef6-98bd-55d4c2c7fada
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Código'
+		dataType: string
+		lineageTag: 3a69b979-0462-4a67-a8e6-ace19b71ceba
+		summarizeBy: none
+		sourceColumn: Code
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Funcionário'
+		dataType: string
+		lineageTag: c8c1b0a7-de52-4fcf-be7c-7b09c940f58a
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 278d7594-9aa9-42b8-b18e-65e418c5112c
+		summarizeBy: none
+		sourceColumn: EmployeeGroup
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento
+		dataType: string
+		lineageTag: 1f849a3c-4dac-4f8a-8df5-d04fc75de1e6
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30386214-e5d2-47aa-9578-ad80949b8e93
+		summarizeBy: none
+		sourceColumn: ManagerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column ManagerNumber
+		dataType: double
+		isHidden
+		lineageTag: 6bc7b045-9d2e-4b76-a3b5-46b1a3f19027
+		summarizeBy: none
+		sourceColumn: ManagerNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Chefe
+		dataType: string
+		lineageTag: 8d95d964-bf52-47ba-97b4-d3bfb6a71d76
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É chefe'
+		dataType: string
+		lineageTag: 604c3d65-1c9b-413c-8702-4e8a0139a56c
+		summarizeBy: none
+		sourceColumn: IsManager
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: acb45d1a-857c-4ce8-8c4b-4e4c2c762460
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 850aa410-ced0-4270-afe6-3ddf2e6a5b8d
+			defaultHierarchy: LocalDateTable_ac143135-8475-4e2f-ae5b-dc68243d4f59.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4ed7a321-01a6-47e4-943e-930e05bd2c53
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 6680c1c8-4d03-48ba-a891-6e3b0e4a6b5a
+			defaultHierarchy: LocalDateTable_b961c874-18f8-4f03-bfca-d22dd1d8beda.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 749b49ae-b50c-448f-a53e-b0ee5dcc8d1e
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Departamento - Funcionário'
+		lineageTag: ddbb4b38-7b69-4c2d-9859-72ae1d6db171
+
+		level Departamento
+			lineageTag: f0d76801-e7e8-407f-81db-0cf9abe14aca
+			column: Departamento
+
+		level 'Funcionário'
+			lineageTag: 5a7bcf51-3e5e-494e-b2c1-fa39ac542e47
+			column: 'Funcionário'
+
+	hierarchy 'Chefe - Funcionário'
+		lineageTag: 704b2d1a-5af9-4089-bb01-d04206f0033a
+
+		level Chefe
+			lineageTag: bef203dc-1447-46d2-af47-413033bf9ec5
+			column: Chefe
+
+		level 'Funcionário'
+			lineageTag: 38713788-a99b-43b9-99e8-363f94996a17
+			column: 'Funcionário'
+
+	partition Funcionário = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "DimEmployee"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

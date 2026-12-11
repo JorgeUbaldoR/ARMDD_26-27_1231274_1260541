@@ -1,0 +1,35 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Moeda","Cliente","Data","Funcionário","Produto","Fornecedor","Vendas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Moeda
+ref table Cliente
+ref table DateTableTemplate_bc9bedfb-d3e1-4a2b-9ee1-d3feff6101ac
+ref table LocalDateTable_da7a3e5d-06ce-4700-a1ac-b53c90c9d304
+ref table LocalDateTable_8e2bfa1c-e1ea-4738-85b3-c2d661efdb34
+ref table Data
+ref table LocalDateTable_bf07f411-0b93-4082-966d-21f05dbda392
+ref table Funcionário
+ref table LocalDateTable_ac143135-8475-4e2f-ae5b-dc68243d4f59
+ref table LocalDateTable_b961c874-18f8-4f03-bfca-d22dd1d8beda
+ref table Produto
+ref table LocalDateTable_a0b94ad1-471a-4982-87c2-cf7080e1abec
+ref table LocalDateTable_7ef36fcf-606c-4424-a705-e16ec09816a2
+ref table Fornecedor
+ref table LocalDateTable_425588f8-8961-4ec5-8b04-70e9ca7189db
+ref table LocalDateTable_39b91b73-2336-4772-817c-406f64a81478
+ref table Vendas
+
+ref cultureInfo en-GB
+

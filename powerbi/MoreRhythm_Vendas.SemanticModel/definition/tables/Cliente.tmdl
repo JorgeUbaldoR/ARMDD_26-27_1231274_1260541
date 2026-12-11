@@ -1,0 +1,240 @@
+table Cliente
+	lineageTag: 72517806-6450-41e4-bdec-8ca0e6760dce
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0d6d215-4976-4f84-9056-753e8aa5cd7a
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N.º de cliente'
+		dataType: double
+		lineageTag: 8ebde75d-4482-45c6-9701-878ff2429dd5
+		summarizeBy: none
+		sourceColumn: CustomerNumber
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cliente
+		dataType: string
+		lineageTag: 75d68d1a-7768-44d5-a6a8-cbe09cb79be9
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIF
+		dataType: string
+		lineageTag: e8011959-b3fb-4ca8-89f8-b71f84a4fa7f
+		summarizeBy: none
+		sourceColumn: TaxpayerNumber
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de cliente'
+		dataType: string
+		lineageTag: 041db476-3d8a-434b-81f9-4986b1126428
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 11d4d759-7f7e-4be5-a51b-84cf3ff19b52
+		summarizeBy: none
+		sourceColumn: Segment
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo de pagamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1545688d-3f59-405d-9fac-2cabef583388
+		summarizeBy: none
+		sourceColumn: PaymentTermDays
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Código postal'
+		dataType: string
+		lineageTag: 75556f2e-4810-4141-9af2-5a40a506596e
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: ddea06b8-e000-4d36-9484-8a93bc0cc5ad
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localidade
+		dataType: string
+		lineageTag: f6cbeb86-0b20-48fb-9cea-1f0b75681622
+		summarizeBy: none
+		sourceColumn: Locality
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 4d612e6b-fc1c-477f-b2c4-9817bc5e686d
+		summarizeBy: none
+		sourceColumn: Zone
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'País'
+		dataType: string
+		lineageTag: 3a2130fc-b017-40cb-b88d-61c51fb5d4b7
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 09bc86ce-3e1d-4a55-8786-addbaac847da
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: d2b827b4-9e4a-4b07-b20e-afbf8d958145
+			defaultHierarchy: LocalDateTable_da7a3e5d-06ce-4700-a1ac-b53c90c9d304.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 0347c7c1-44f5-42c0-b66f-e6ee23dff086
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 07633bf5-970a-4abb-aca1-dee6ab765a68
+			defaultHierarchy: LocalDateTable_8e2bfa1c-e1ea-4738-85b3-c2d661efdb34.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c29f0481-fed8-4369-bd0b-f7ec46e26ec8
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Zona - Cliente'
+		lineageTag: ecc62e70-77f1-4f58-833b-e1b8d3c18d24
+
+		level Zona
+			lineageTag: 192baf80-e9a6-4215-ba2b-6e897dde6aee
+			column: Zona
+
+		level Cliente
+			lineageTag: 37a2dbcc-108e-4fd1-8108-6e8ab1dbcf18
+			column: Cliente
+
+	hierarchy 'Tipo - Cliente'
+		lineageTag: e6b4acca-1f22-412f-adf3-dd9393939c03
+
+		level 'Tipo de cliente'
+			lineageTag: 06e2b209-0ec7-4c87-9130-2451d951da41
+			column: 'Tipo de cliente'
+
+		level Cliente
+			lineageTag: 5cd04ce5-ae49-403f-b304-90b31974bda9
+			column: Cliente
+
+	hierarchy 'País - Zona - Cidade - Cliente'
+		lineageTag: 39f1b8be-7cff-4325-af6d-d10f0d058c29
+
+		level 'País'
+			lineageTag: efc05688-30f3-47b4-b7c8-adab2b0d9879
+			column: 'País'
+
+		level Zona
+			lineageTag: e5cc3a5b-05fc-4f49-9187-155a45fa0295
+			column: Zona
+
+		level Cidade
+			lineageTag: 9c55e644-ccc4-4a24-924d-9c7a996a0c93
+			column: Cidade
+
+		level Cliente
+			lineageTag: cd2d70db-9191-46c5-9504-b8786fe02123
+			column: Cliente
+
+	hierarchy 'Segmento - Cliente'
+		lineageTag: 5d4c07bc-7d90-4417-b5e8-e50e6cb02248
+
+		level Segmento
+			lineageTag: d4500358-0697-4b27-a250-55e4cdce23e3
+			column: Segmento
+
+		level Cliente
+			lineageTag: 8a7a02ee-533e-4f15-9db6-9fd3140888bb
+			column: Cliente
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "DimCustomer"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

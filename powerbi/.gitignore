@@ -1,0 +1,5 @@
+# Power BI Project (PBIP): ficheiros locais que nao vao para o Git
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# Versao antiga em .pbix (substituida pelo projeto .pbip)
+*.pbix

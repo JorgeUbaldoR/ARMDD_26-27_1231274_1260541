@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="24"
-  DTS:VersionGUID="{98F9A4D5-22F4-403E-A487-2AAA3D18C4B5}">
+  DTS:VersionBuild="25"
+  DTS:VersionGUID="{5E487324-20CC-439B-8AA9-C19E4367E5DF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -21,6 +21,8 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{B01A8BE0-C95A-49F7-A2BD-80F010DFC94B}"
       DTS:ObjectName="DimDate File">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::ProjectPath] + "\\Files\\DimDate.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -8772,13 +8774,17 @@ where [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="148,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCurrency\MAP_Currency"
-          TopLeft="472.333319604397,135.666662623485" />
+          Size="140,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCurrency\DimCurrency"
+          TopLeft="480.666652341684,315.333323935668" />
         <NodeLayout
           Size="194.666666666667,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimCurrency\Currency Already Exists?"
           TopLeft="448.999986271064,218.666660149892" />
+        <NodeLayout
+          Size="148,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCurrency\MAP_Currency"
+          TopLeft="472.333319604397,135.666662623485" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimCurrency.Paths[OLE DB Source Output]"
           TopLeft="546.333319604397,178.333329290152">
@@ -8798,13 +8804,11 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="140,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCurrency\DimCurrency"
-          TopLeft="480.666652341684,315.333323935668" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimCurrency.Paths[Lookup No Match Output]"
           TopLeft="548.499985973041,261.333326816559">
@@ -8882,105 +8886,37 @@ where [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCustomer\TRF_Customer"
-          TopLeft="147.5,5.49999999999993" />
-        <NodeLayout
-          Size="166.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCustomer\SCD DimCustomer"
-          TopLeft="138.833333333333,108.166666666666" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[OLE DB Source Output]"
-          TopLeft="222.166666666667,48.1666666666666">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,59.9999999999999"
-              Start="0,0"
-              End="0,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="197.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCustomer\Union New and Historical"
+          TopLeft="127.66666799287,419.16666657726" />
         <NodeLayout
           Size="141.333333333334,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimCustomer\Set End Date"
           TopLeft="17.0000000149012,213.333333258827" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Historical Attribute Inserts Output]"
-          TopLeft="182.5,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-94.8333333184322,62.4999999254941"
-              Start="0,0"
-              End="-94.8333333184322,54.9999999254941">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,17.4895012867185" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,17.4895012867185"
-                    Point2="0,21.4895012867185"
-                    Point3="-4,21.4895012867185" />
-                  <mssgle:LineSegment
-                    End="-90.8333333184322,21.4895012867185" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-90.8333333184322,21.4895012867185"
-                    Point2="-94.8333333184322,21.4895012867185"
-                    Point3="-94.8333333184322,25.4895012867185" />
-                  <mssgle:LineSegment
-                    End="-94.8333333184322,54.9999999254941" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-122.473053377966,26.4895012867185,150.1127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
           Size="166.666666666667,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimCustomer\Expire Old Version"
           TopLeft="5.50000000000004,313.5" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Derived Column Output]"
-          TopLeft="88.2500000074506,255.999999925494">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,57.5000000745059"
-              Start="0,0"
-              End="0,50.0000000745059">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,50.0000000745059" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
-          Size="197.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCustomer\Union New and Historical"
-          TopLeft="127.66666799287,419.16666657726" />
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCustomer\SCD DimCustomer"
+          TopLeft="138.833333333333,108.166666666666" />
+        <NodeLayout
+          Size="209.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCustomer\Update Changing Attributes"
+          TopLeft="293.833333333333,210.833333333333" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCustomer\Set Start Date and IsCurrent"
+          TopLeft="117.333334331711,519.833333303531" />
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCustomer\DimCustomer"
+          TopLeft="148.333333407839,622.999999955297" />
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimCustomer\TRF_Customer"
+          TopLeft="147.5,5.49999999999993" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimCustomer.Paths[New Output]"
           TopLeft="222.166666666667,150.833333333333">
@@ -9018,69 +8954,41 @@ where [refTable].[CurrencyCode] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[OLE DB Command Output]"
-          TopLeft="88.8333333333334,356.166666666667">
+          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Historical Attribute Inserts Output]"
+          TopLeft="182.5,150.833333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="105.944445770648,62.9999999105931"
+              EndConnector="-94.8333333184322,62.4999999254941"
               Start="0,0"
-              End="105.944445770648,55.4999999105931">
+              End="-94.8333333184322,54.9999999254941">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.4959784990661" />
+                    End="0,17.4895012867185" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,33.4959784990661"
-                    Point2="0,37.4959784990661"
-                    Point3="4,37.4959784990661" />
+                    Point1="0,17.4895012867185"
+                    Point2="0,21.4895012867185"
+                    Point3="-4,21.4895012867185" />
                   <mssgle:LineSegment
-                    End="101.944445770648,37.4959784990661" />
+                    End="-90.8333333184322,21.4895012867185" />
                   <mssgle:CubicBezierSegment
-                    Point1="101.944445770648,37.4959784990661"
-                    Point2="105.944445770648,37.4959784990661"
-                    Point3="105.944445770648,41.4959784990661" />
+                    Point1="-90.8333333184322,21.4895012867185"
+                    Point2="-94.8333333184322,21.4895012867185"
+                    Point3="-94.8333333184322,25.4895012867185" />
                   <mssgle:LineSegment
-                    End="105.944445770648,55.4999999105931" />
+                    End="-94.8333333184322,54.9999999254941" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-122.473053377966,26.4895012867185,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCustomer\Set Start Date and IsCurrent"
-          TopLeft="117.333334331711,519.833333303531" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Union All Output 1]"
-          TopLeft="225.500001162291,461.833333243926">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,58.0000000596045"
-              Start="0,0"
-              End="0,50.5000000596045">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,50.5000000596045" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="142.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCustomer\DimCustomer"
-          TopLeft="148.333333407839,622.999999955297" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Derived Column Output1]"
           TopLeft="222.166667203109,562.499999970197">
@@ -9100,13 +9008,35 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="209.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimCustomer\Update Changing Attributes"
-          TopLeft="293.833333333333,210.833333333333" />
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Derived Column Output]"
+          TopLeft="88.2500000074506,255.999999925494">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.5000000745059"
+              Start="0,0"
+              End="0,50.0000000745059">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.0000000745059" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Changing Attribute Updates Output]"
           TopLeft="261.833333333333,150.833333333333">
@@ -9140,6 +9070,90 @@ where [refTable].[CurrencyCode] = ?</property>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
               BoundingBox="-10.2005729166667,25.6299212598425,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[Union All Output 1]"
+          TopLeft="225.500001162291,461.833333243926">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.0000000596045"
+              Start="0,0"
+              End="0,50.5000000596045">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.5000000596045" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[OLE DB Source Output]"
+          TopLeft="222.166666666667,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimCustomer.Paths[OLE DB Command Output]"
+          TopLeft="88.8333333333334,356.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="105.944445770648,62.9999999105931"
+              Start="0,0"
+              End="105.944445770648,55.4999999105931">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.4959784990661" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.4959784990661"
+                    Point2="0,37.4959784990661"
+                    Point3="4,37.4959784990661" />
+                  <mssgle:LineSegment
+                    End="101.944445770648,37.4959784990661" />
+                  <mssgle:CubicBezierSegment
+                    Point1="101.944445770648,37.4959784990661"
+                    Point2="105.944445770648,37.4959784990661"
+                    Point3="105.944445770648,41.4959784990661" />
+                  <mssgle:LineSegment
+                    End="105.944445770648,55.4999999105931" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -9279,39 +9293,37 @@ where [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimEmployee\SCD DimEmployee"
+          TopLeft="149.5,108.166666666666" />
+        <NodeLayout
           Size="149.333333333334,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimEmployee\TRF_Employee"
           TopLeft="158.166666666667,5.49999999999993" />
         <NodeLayout
-          Size="166.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimEmployee\SCD DimEmployee"
-          TopLeft="149.5,108.166666666666" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[OLE DB Source Output]"
-          TopLeft="232.833333333333,48.1666666666666">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,59.9999999999999"
-              Start="0,0"
-              End="0,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="176,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimEmployee\OLE DB Command 1"
+          TopLeft="293.833333333333,210.833333333333" />
         <NodeLayout
           Size="141.333333333334,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimEmployee\Set End Date"
           TopLeft="17.5,210.833333333333" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimEmployee\Set Start Date and IsCurrent"
+          TopLeft="131.833333899578,517.833333363136" />
+        <NodeLayout
+          Size="121.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimEmployee\Union All"
+          TopLeft="172.166666666667,416.166666666667" />
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimEmployee\Expire Old Versions"
+          TopLeft="5.50000000000004,313.5" />
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimEmployee\Insert Destination"
+          TopLeft="150.833333333333,621.5" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Historical Attribute Inserts Output]"
           TopLeft="193.166666666667,150.833333333333">
@@ -9348,10 +9360,30 @@ where [refTable].[CurrencyCode] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimEmployee\Expire Old Versions"
-          TopLeft="5.50000000000004,313.5" />
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Derived Column Output1]"
+          TopLeft="236.000000283122,560.500000029802">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.9999999701978"
+              Start="0,0"
+              End="0,53.4999999701978">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.4999999701978" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Derived Column Output]"
           TopLeft="89.5,253.5">
@@ -9371,46 +9403,92 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="121.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimEmployee\Union All"
-          TopLeft="172.166666666667,416.166666666667" />
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[New Output]"
-          TopLeft="232.833333333333,150.833333333333">
+          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Changing Attribute Updates Output]"
+          TopLeft="272.5,150.833333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="18.8888888888889,265.333333333333"
+              EndConnector="109.333333333333,59.9999999999999"
               Start="0,0"
-              End="18.8888888888889,257.833333333333">
+              End="109.333333333333,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,153.127982646421" />
+                    End="0,16.6299212598425" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,153.127982646421"
-                    Point2="0,157.127982646421"
-                    Point3="4,157.127982646421" />
+                    Point1="0,16.6299212598425"
+                    Point2="0,20.6299212598425"
+                    Point3="4,20.6299212598425" />
                   <mssgle:LineSegment
-                    End="14.8888888888889,157.127982646421" />
+                    End="105.333333333333,20.6299212598425" />
                   <mssgle:CubicBezierSegment
-                    Point1="14.8888888888889,157.127982646421"
-                    Point2="18.8888888888889,157.127982646421"
-                    Point3="18.8888888888889,161.127982646421" />
+                    Point1="105.333333333333,20.6299212598425"
+                    Point2="109.333333333333,20.6299212598425"
+                    Point3="109.333333333333,24.6299212598425" />
                   <mssgle:LineSegment
-                    End="18.8888888888889,257.833333333333" />
+                    End="109.333333333333,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-17.6469422743055,162.127982646421,54.1827734375,11.43359375"
+              BoundingBox="-23.8672395833334,25.6299212598425,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Union All Output 1]"
+          TopLeft="236.000000283122,458.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.0000000298023"
+              Start="0,0"
+              End="0,51.5000000298023">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.5000000298023" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[OLE DB Source Output]"
+          TopLeft="232.833333333333,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -9445,98 +9523,44 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimEmployee\Set Start Date and IsCurrent"
-          TopLeft="131.833333899578,517.833333363136" />
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Union All Output 1]"
-          TopLeft="236.000000283122,458.833333333333">
+          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[New Output]"
+          TopLeft="232.833333333333,150.833333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,59.0000000298023"
+              EndConnector="18.8888888888889,265.333333333333"
               Start="0,0"
-              End="0,51.5000000298023">
+              End="18.8888888888889,257.833333333333">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,51.5000000298023" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimEmployee\Insert Destination"
-          TopLeft="150.833333333333,621.5" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Derived Column Output1]"
-          TopLeft="236.000000283122,560.500000029802">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.9999999701978"
-              Start="0,0"
-              End="0,53.4999999701978">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,53.4999999701978" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="176,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimEmployee\OLE DB Command 1"
-          TopLeft="293.833333333333,210.833333333333" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimEmployee.Paths[Changing Attribute Updates Output]"
-          TopLeft="272.5,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="109.333333333333,59.9999999999999"
-              Start="0,0"
-              End="109.333333333333,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.6299212598425" />
+                    End="0,153.127982646421" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,16.6299212598425"
-                    Point2="0,20.6299212598425"
-                    Point3="4,20.6299212598425" />
+                    Point1="0,153.127982646421"
+                    Point2="0,157.127982646421"
+                    Point3="4,157.127982646421" />
                   <mssgle:LineSegment
-                    End="105.333333333333,20.6299212598425" />
+                    End="14.8888888888889,157.127982646421" />
                   <mssgle:CubicBezierSegment
-                    Point1="105.333333333333,20.6299212598425"
-                    Point2="109.333333333333,20.6299212598425"
-                    Point3="109.333333333333,24.6299212598425" />
+                    Point1="14.8888888888889,157.127982646421"
+                    Point2="18.8888888888889,157.127982646421"
+                    Point3="18.8888888888889,161.127982646421" />
                   <mssgle:LineSegment
-                    End="109.333333333333,52.4999999999999" />
+                    End="18.8888888888889,257.833333333333" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-23.8672395833334,25.6299212598425,157.0678125,11.6630859375"
+              BoundingBox="-17.6469422743055,162.127982646421,54.1827734375,11.43359375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -9658,105 +9682,73 @@ where [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimProduct\Set Start Date and IsCurrent"
+          TopLeft="123.333334562678,526.6333329614" />
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimProduct\Insert Destination"
+          TopLeft="150.833333333333,621.5" />
+        <NodeLayout
           Size="140,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimProduct\TRF_Product"
           TopLeft="162.833333333333,5.49999999999993" />
+        <NodeLayout
+          Size="121.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimProduct\Union All"
+          TopLeft="172.166666666667,416.166666666667" />
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimProduct\OLE DB Command 1"
+          TopLeft="293.833333333333,210.833333333333" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimProduct\Set End Date"
+          TopLeft="17.5,210.833333333333" />
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimProduct\Expire Old Versions"
+          TopLeft="5.50000000000004,313.5" />
         <NodeLayout
           Size="157.333333333334,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimProduct\SCD DimProduct"
           TopLeft="154.166666666667,108.166666666666" />
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimProduct.Paths[OLE DB Source Output]"
-          TopLeft="232.833333333333,48.1666666666666">
+          Id="Package\Load Business Dimensions\Load DimProduct.Paths[OLE DB Command Output]"
+          TopLeft="90.8333333333334,356.166666666667">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,59.9999999999999"
+              EndConnector="123.111111111111,60.0000000000001"
               Start="0,0"
-              End="0,52.4999999999999">
+              End="123.111111111111,52.5000000000001">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="141.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimProduct\Set End Date"
-          TopLeft="17.5,210.833333333333" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimProduct.Paths[Historical Attribute Inserts Output]"
-          TopLeft="195.5,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-107.333333333333,59.9999999999999"
-              Start="0,0"
-              End="-107.333333333333,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.6666666666666" />
+                    End="0,31.531453362256" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,16.6666666666666"
-                    Point2="0,20.6666666666666"
-                    Point3="-4,20.6666666666666" />
+                    Point1="0,31.531453362256"
+                    Point2="0,35.531453362256"
+                    Point3="4,35.531453362256" />
                   <mssgle:LineSegment
-                    End="-103.333333333333,20.6666666666666" />
+                    End="119.111111111111,35.531453362256" />
                   <mssgle:CubicBezierSegment
-                    Point1="-103.333333333333,20.6666666666666"
-                    Point2="-107.333333333333,20.6666666666666"
-                    Point3="-107.333333333333,24.6666666666666" />
+                    Point1="119.111111111111,35.531453362256"
+                    Point2="123.111111111111,35.531453362256"
+                    Point3="123.111111111111,39.531453362256" />
                   <mssgle:LineSegment
-                    End="-107.333333333333,52.4999999999999" />
+                    End="123.111111111111,52.5000000000001" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-128.723053385417,25.6666666666666,150.1127734375,11.609375"
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimProduct\Expire Old Versions"
-          TopLeft="5.50000000000004,313.5" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimProduct.Paths[Derived Column Output]"
-          TopLeft="89.5,253.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.0000000000001"
-              Start="0,0"
-              End="0,52.5000000000001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5000000000001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="121.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimProduct\Union All"
-          TopLeft="172.166666666667,416.166666666667" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimProduct.Paths[New Output]"
           TopLeft="232.833333333333,150.833333333333">
@@ -9794,69 +9786,41 @@ where [refTable].[CurrencyCode] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimProduct.Paths[OLE DB Command Output]"
-          TopLeft="90.8333333333334,356.166666666667">
+          Id="Package\Load Business Dimensions\Load DimProduct.Paths[Historical Attribute Inserts Output]"
+          TopLeft="195.5,150.833333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="123.111111111111,60.0000000000001"
+              EndConnector="-107.333333333333,59.9999999999999"
               Start="0,0"
-              End="123.111111111111,52.5000000000001">
+              End="-107.333333333333,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.531453362256" />
+                    End="0,16.6666666666666" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,31.531453362256"
-                    Point2="0,35.531453362256"
-                    Point3="4,35.531453362256" />
+                    Point1="0,16.6666666666666"
+                    Point2="0,20.6666666666666"
+                    Point3="-4,20.6666666666666" />
                   <mssgle:LineSegment
-                    End="119.111111111111,35.531453362256" />
+                    End="-103.333333333333,20.6666666666666" />
                   <mssgle:CubicBezierSegment
-                    Point1="119.111111111111,35.531453362256"
-                    Point2="123.111111111111,35.531453362256"
-                    Point3="123.111111111111,39.531453362256" />
+                    Point1="-103.333333333333,20.6666666666666"
+                    Point2="-107.333333333333,20.6666666666666"
+                    Point3="-107.333333333333,24.6666666666666" />
                   <mssgle:LineSegment
-                    End="123.111111111111,52.5000000000001" />
+                    End="-107.333333333333,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-128.723053385417,25.6666666666666,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimProduct\Set Start Date and IsCurrent"
-          TopLeft="123.333334562678,526.6333329614" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimProduct.Paths[Union All Output 1]"
-          TopLeft="231.750000614673,458.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,67.7999996280671"
-              Start="0,0"
-              End="0,60.2999996280671">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,60.2999996280671" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimProduct\Insert Destination"
-          TopLeft="150.833333333333,621.5" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimProduct.Paths[Derived Column Output1]"
           TopLeft="231.750000614673,569.299999628067">
@@ -9876,13 +9840,35 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="176,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimProduct\OLE DB Command 1"
-          TopLeft="293.833333333333,210.833333333333" />
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimProduct.Paths[Derived Column Output]"
+          TopLeft="89.5,253.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimProduct.Paths[Changing Attribute Updates Output]"
           TopLeft="270.166666666667,150.833333333333">
@@ -9916,6 +9902,54 @@ where [refTable].[CurrencyCode] = ?</property>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
               BoundingBox="-22.7005729166667,25.6666666666667,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimProduct.Paths[Union All Output 1]"
+          TopLeft="231.750000614673,458.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67.7999996280671"
+              Start="0,0"
+              End="0,60.2999996280671">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.2999996280671" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimProduct.Paths[OLE DB Source Output]"
+          TopLeft="232.833333333333,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -10025,13 +10059,61 @@ where [refTable].[CurrencyCode] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
+          Size="158.666666666667,43.3333333333334"
+          Id="Package\Load Business Dimensions\Load DimSupplier\SCD DimSupplier"
+          TopLeft="153.5,108.166666666667" />
+        <NodeLayout
+          Size="121.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimSupplier\Union All"
+          TopLeft="172.166666666667,416.833333333334" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimSupplier\Set End Date"
+          TopLeft="17.5,211.5" />
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimSupplier\OLE DB Command 1"
+          TopLeft="293.833333333333,211.5" />
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimSupplier\Set Start Date and IsCurrent"
+          TopLeft="128.833333988985,518.500000029803" />
+        <NodeLayout
           Size="141.333333333334,42.6666666666667"
           Id="Package\Load Business Dimensions\Load DimSupplier\TRF_Supplier"
           TopLeft="162.166666666667,5.49999999999993" />
         <NodeLayout
-          Size="158.666666666667,43.3333333333334"
-          Id="Package\Load Business Dimensions\Load DimSupplier\SCD DimSupplier"
-          TopLeft="153.5,108.166666666667" />
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimSupplier\Expire Old Version"
+          TopLeft="5.50000000000004,314.166666666667" />
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Load Business Dimensions\Load DimSupplier\Insert Destination"
+          TopLeft="150.833333333333,622.166666666667" />
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Union All Output 1]"
+          TopLeft="234.500000327826,459.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.0000000298023"
+              Start="0,0"
+              End="0,51.5000000298023">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.5000000298023" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimSupplier.Paths[OLE DB Source Output]"
           TopLeft="232.833333333333,48.1666666666666">
@@ -10051,79 +10133,47 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="141.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimSupplier\Set End Date"
-          TopLeft="17.5,211.5" />
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Historical Attribute Inserts Output]"
-          TopLeft="195.166666666667,151.5">
+          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[OLE DB Command Output]"
+          TopLeft="88.8333333333334,356.833333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-107,60.0000000000001"
+              EndConnector="125.111111111111,60.0000000000001"
               Start="0,0"
-              End="-107,52.5000000000001">
+              End="125.111111111111,52.5000000000001">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.6611570247934" />
+                    End="0,31.531453362256" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,16.6611570247934"
-                    Point2="0,20.6611570247934"
-                    Point3="-4,20.6611570247934" />
+                    Point1="0,31.531453362256"
+                    Point2="0,35.531453362256"
+                    Point3="4,35.531453362256" />
                   <mssgle:LineSegment
-                    End="-103,20.6611570247934" />
+                    End="121.111111111111,35.531453362256" />
                   <mssgle:CubicBezierSegment
-                    Point1="-103,20.6611570247934"
-                    Point2="-107,20.6611570247934"
-                    Point3="-107,24.6611570247934" />
+                    Point1="121.111111111111,35.531453362256"
+                    Point2="125.111111111111,35.531453362256"
+                    Point3="125.111111111111,39.531453362256" />
                   <mssgle:LineSegment
-                    End="-107,52.5000000000001" />
+                    End="125.111111111111,52.5000000000001" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-128.55638671875,25.6611570247934,150.1127734375,11.609375"
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="166.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimSupplier\Expire Old Version"
-          TopLeft="5.50000000000004,314.166666666667" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Derived Column Output]"
-          TopLeft="88.5,254.166666666667">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.0000000000001"
-              Start="0,0"
-              End="0,52.5000000000001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5000000000001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="121.333333333334,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimSupplier\Union All"
-          TopLeft="172.166666666667,416.833333333334" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimSupplier.Paths[New Output]"
           TopLeft="232.833333333333,151.5">
@@ -10161,69 +10211,41 @@ where [refTable].[CurrencyCode] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[OLE DB Command Output]"
-          TopLeft="88.8333333333334,356.833333333333">
+          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Historical Attribute Inserts Output]"
+          TopLeft="195.166666666667,151.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="125.111111111111,60.0000000000001"
+              EndConnector="-107,60.0000000000001"
               Start="0,0"
-              End="125.111111111111,52.5000000000001">
+              End="-107,52.5000000000001">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.531453362256" />
+                    End="0,16.6611570247934" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,31.531453362256"
-                    Point2="0,35.531453362256"
-                    Point3="4,35.531453362256" />
+                    Point1="0,16.6611570247934"
+                    Point2="0,20.6611570247934"
+                    Point3="-4,20.6611570247934" />
                   <mssgle:LineSegment
-                    End="121.111111111111,35.531453362256" />
+                    End="-103,20.6611570247934" />
                   <mssgle:CubicBezierSegment
-                    Point1="121.111111111111,35.531453362256"
-                    Point2="125.111111111111,35.531453362256"
-                    Point3="125.111111111111,39.531453362256" />
+                    Point1="-103,20.6611570247934"
+                    Point2="-107,20.6611570247934"
+                    Point3="-107,24.6611570247934" />
                   <mssgle:LineSegment
-                    End="125.111111111111,52.5000000000001" />
+                    End="-107,52.5000000000001" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-128.55638671875,25.6611570247934,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="214.666666666667,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimSupplier\Set Start Date and IsCurrent"
-          TopLeft="128.833333988985,518.500000029803" />
-        <EdgeLayout
-          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Union All Output 1]"
-          TopLeft="234.500000327826,459.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,59.0000000298023"
-              Start="0,0"
-              End="0,51.5000000298023">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,51.5000000298023" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimSupplier\Insert Destination"
-          TopLeft="150.833333333333,622.166666666667" />
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Derived Column Output1]"
           TopLeft="234.500000327826,561.166666696469">
@@ -10243,13 +10265,35 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="176,42.6666666666667"
-          Id="Package\Load Business Dimensions\Load DimSupplier\OLE DB Command 1"
-          TopLeft="293.833333333333,211.5" />
+        <EdgeLayout
+          Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Derived Column Output]"
+          TopLeft="88.5,254.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load Business Dimensions\Load DimSupplier.Paths[Changing Attribute Updates Output]"
           TopLeft="270.5,151.5">
@@ -10414,15 +10458,15 @@ where [refTable].[CurrencyCode] = ?</property>
     design-time-name="Package\Load Temporal Dimensions\Is DimDate Empty?">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="192,42.6666666666667"
-          Id="Package\Load Temporal Dimensions\Is DimDate Empty?\Count DimDate Records"
-          TopLeft="402.312481210568,173.549991724491" />
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="120,42.6666666666667"
           Id="Package\Load Temporal Dimensions\Is DimDate Empty?\DimDate"
           TopLeft="438.312481210568,97.4999953508379" />
+        <NodeLayout
+          Size="192,42.6666666666667"
+          Id="Package\Load Temporal Dimensions\Is DimDate Empty?\Count DimDate Records"
+          TopLeft="402.312481210568,173.549991724491" />
         <EdgeLayout
           Id="Package\Load Temporal Dimensions\Is DimDate Empty?.Paths[OLE DB Source Output]"
           TopLeft="498.312481210568,140.166662017505">
@@ -10442,7 +10486,9 @@ where [refTable].[CurrencyCode] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

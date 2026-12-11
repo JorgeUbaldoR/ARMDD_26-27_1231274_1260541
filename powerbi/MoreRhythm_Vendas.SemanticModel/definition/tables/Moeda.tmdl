@@ -1,0 +1,59 @@
+table Moeda
+	lineageTag: d5288128-fe15-48df-8e28-5a404980743f
+
+	column CurrencyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bfebc051-d6c4-47da-be73-88007bc33407
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código'
+		dataType: string
+		lineageTag: 46a6b0e9-3119-4dd3-ad67-ba4306e31cb9
+		summarizeBy: none
+		sourceColumn: CurrencyCode
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Moeda
+		dataType: string
+		lineageTag: a28b3351-d0b9-4635-a0e6-9b9c1380f93c
+		summarizeBy: none
+		sourceColumn: CurrencyName
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Símbolo'
+		dataType: string
+		lineageTag: b573f6e3-21e5-4344-bca1-61d13feaae92
+		summarizeBy: none
+		sourceColumn: Symbol
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Moeda = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "DimCurrency"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

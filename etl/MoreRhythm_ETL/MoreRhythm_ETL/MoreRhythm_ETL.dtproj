@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">HSPT-PF40E6DC</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAoLmrXaNqPE2okxym8RjmXAAAAAACAAAAAAAQZgAAAAEAACAAAABEknAcRAPsnbPZHzmRRdlf2WeQh35b585By6DrN0s8wQAAAAAOgAAAAAIAACAAAADirTXg8iqoBr+5AKr/jwh+j+FGLJe51NgYeAWLOKbZ4JAAAAAgXFfgoNfS+hd01jrN6h+wGis1TftiBLCPpoMd4fBk4ro0nWMSByoBgph7u0APYdzDNDh7CRasOYBs/tRbkaNi8aiKogzSwEQ90S4wJT5HOlGzXm9Z0GoQKc2lxL+RZolBu+p978Q1MX+TPLq6haqwX9Zwa9ERCJy5SMeves9V6zQrX1mWNZdBXqX+eHCGJrhAAAAAfKKnYSEQPtDubLaME2zmyggDcLxgezlqsSjeQySdzn1VInagtoNXz1M4FDW+AEZpZu7Mnm2+N6ke+19NQuRDLA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAoLmrXaNqPE2okxym8RjmXAAAAAACAAAAAAAQZgAAAAEAACAAAACl8hy1eC3fUFNAL9qlie/gVrKfbPOid2UJW5WHIU+RFwAAAAAOgAAAAAIAACAAAAC0ecCTVyK/vD4esnWhCWPJeBRUsVYf5pzjy3lS2/e0hpAAAACPjOn/PSKLmJMDXoFudtni+kJCTk9DI8BI6OlG/+2iviQV2SPXOLhhep02KDEjzJGLlFN9frYwEPfGA9NaS+Y87dx9M6yOlFFb/KDvx5CjEa3W8XZ/w6jlaEL37pRJsAKezDbGHDmZiuHe7pibAtzbHqrn2EL3huhvK5zVf635ra6HYyv/tqGswZKZRYR6ZjtAAAAAxxUS98EV7sbwu5npLVjVOGLhhFpQwzmdUEJD4qz8A7gIpQsRcQcRbsZ+PXGulzueBYV7qI1UKIDcqw3F7VKigw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -557,10 +557,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">39</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">52</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{C9DCEF44-FA78-4642-8510-677AA3B263E8}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{DF1A2150-6BB4-45FD-823B-979EE7892C83}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -714,6 +714,8 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">
+                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -755,10 +757,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">38</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">107</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{724CE9DF-789D-446E-83EC-C4169E6530C1}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{D5884EBF-5F94-425F-B4EB-22D6911784C6}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -772,10 +774,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">25</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{D20E36AA-547E-4D9A-812E-83322C3B0794}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{5E487324-20CC-439B-8AA9-C19E4367E5DF}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -840,21 +842,6 @@
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Value">false</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
-                  </SSIS:Properties>
-                </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.DimDate File.ConnectionString">
-                  <SSIS:Properties>
-                    <SSIS:Property SSIS:Name="ID">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="CreationName">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="Description">
-                    </SSIS:Property>
-                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\ARMDD\ARMDD_26-27_1231274_1260541\etl\Files\DimDate.csv</SSIS:Property>
-                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
                 <SSIS:Parameter SSIS:Name="CM.DimDate File.DataRowsToSkip">
@@ -987,10 +974,10 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">18</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{84B07DA9-CB1E-4CB6-A63B-82DB253F1A38}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{728A3A4B-1FF6-4AE8-8898-FAA284D7D0DA}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

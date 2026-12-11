@@ -1,0 +1,266 @@
+table Vendas
+	lineageTag: 654a2fe0-d2b2-4ff7-8df4-a50643cec706
+
+	column InvoiceLineNumber
+		dataType: string
+		isHidden
+		lineageTag: 75d754e2-de25-4697-8a67-c8ee34e3ff25
+		summarizeBy: none
+		sourceColumn: InvoiceLineNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fatura
+		dataType: string
+		lineageTag: fce05187-7eae-43bd-8b50-27a4754b9a47
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb8c5d9b-1c62-4e82-ab9b-e7193dc1de33
+		summarizeBy: none
+		sourceColumn: InvoiceDateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0f35e6c-46db-4d23-a9c1-0b8264977170
+		summarizeBy: none
+		sourceColumn: PaymentDateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec0f3661-9416-4172-b2c7-f8dde2740eab
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74974dd9-4472-4a04-922e-10c1f6363a9e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e93adb95-90aa-4f1b-b3f8-5ad01f9f08bc
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d308a47-5e48-4ea1-bb73-06752f1602ca
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7d057d8e-4347-42ea-93a4-c49a36e5c04f
+		summarizeBy: none
+		sourceColumn: CurrencyKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: double
+		formatString: #,0
+		lineageTag: 800a4e38-ebfc-4dff-b2bc-be8275050ecb
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		isHidden
+		lineageTag: 2d2b754b-0045-4fc3-a493-3aa6c297ee84
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetAmount
+		dataType: double
+		isHidden
+		lineageTag: 384910ef-d3e0-48ec-b35c-a473af073851
+		summarizeBy: sum
+		sourceColumn: NetAmount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VatAmount
+		dataType: double
+		isHidden
+		lineageTag: 9dc239c8-f007-46e8-95e9-9e8ede5e0ff2
+		summarizeBy: sum
+		sourceColumn: VatAmount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingCost
+		dataType: double
+		isHidden
+		lineageTag: 764f2be4-92db-4007-ad1c-c33300f4fb08
+		summarizeBy: sum
+		sourceColumn: ShippingCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossAmount
+		dataType: double
+		isHidden
+		lineageTag: 507e1845-2e94-4a8c-bb94-9483298d2523
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExchangeRate
+		dataType: double
+		isHidden
+		lineageTag: 9799e7fb-78e1-43ae-8241-1f04aaf23f9a
+		summarizeBy: sum
+		sourceColumn: ExchangeRate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Preço unitário'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d780738-49b7-4440-8930-173f510f4b88
+		summarizeBy: average
+		sourceColumn: UnitPriceEUR
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Valor sem IVA'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2d9cfef9-c67c-4471-993e-468f0639159e
+		summarizeBy: sum
+		sourceColumn: NetAmountEUR
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column IVA
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 484f9aa5-1538-44e5-b44b-1cabfdc31fb8
+		summarizeBy: sum
+		sourceColumn: VatAmountEUR
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo de expedição'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aec37642-82f0-4a39-9dcc-dc25c99f03a4
+		summarizeBy: sum
+		sourceColumn: ShippingCostEUR
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor com IVA'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2ccc5eb5-2c4b-4e29-8ca7-c9bd23aef94c
+		summarizeBy: sum
+		sourceColumn: GrossAmountEUR
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "FactSales"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,107 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 720.64641065941646,
+        "y": 654.32144894236035
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 472.69599075166968,
+            "y": 300.23883317063837
+          },
+          "nodeIndex": "Vendas",
+          "size": {
+            "height": 611.46180315514459,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 244.13139234149156,
+            "y": 909.53785933189624
+          },
+          "nodeIndex": "Data",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 715.70225242867207,
+            "y": 0
+          },
+          "nodeIndex": "Cliente",
+          "nodeLineageTag": "72517806-6450-41e4-bdec-8ca0e6760dce",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 553.71949451011267
+          },
+          "nodeIndex": "Moeda",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 190.5801255905709,
+            "y": -49.965832042089687
+          },
+          "nodeIndex": "Funcionário",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1120.4380928880275,
+            "y": 333.79485379069587
+          },
+          "nodeIndex": "Fornecedor",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 772.65894517927529,
+            "y": 849.82222070170246
+          },
+          "nodeIndex": "Produto",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 104.53577536020128,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,174 @@
+table Produto
+	lineageTag: d8ce60bf-777b-465a-8f63-f92683f05078
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c1a0d8d-651f-493d-8f27-fefd669a8478
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Referência'
+		dataType: string
+		lineageTag: e9f1a853-e340-49f4-8771-4f5c7b1afc41
+		summarizeBy: none
+		sourceColumn: ProductReference
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: f869cbcb-c160-400a-88aa-5348de0ed9ed
+		summarizeBy: none
+		sourceColumn: Designation
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Família'
+		dataType: string
+		lineageTag: efc9035b-2f62-49de-a5aa-d120ddcc0742
+		summarizeBy: none
+		sourceColumn: Family
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação'
+		dataType: string
+		lineageTag: b91d9741-c0b6-4943-9f14-8bc144d5ddc9
+		summarizeBy: none
+		sourceColumn: Classification
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: a965f217-15b4-4e10-968d-a5f91e01cade
+		summarizeBy: none
+		sourceColumn: Category
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Taxa de IVA'
+		dataType: double
+		lineageTag: aef4a82e-00e7-4f3d-bcda-0fb3e984448a
+		summarizeBy: none
+		sourceColumn: VatRate
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StartDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: d93eed73-48dc-46df-8faa-b95b8813fa7f
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 1f7ca637-cfa1-4f00-a7c0-73aec24b9fe0
+			defaultHierarchy: LocalDateTable_a0b94ad1-471a-4982-87c2-cf7080e1abec.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: cf2c22b8-9e07-4eea-9b54-768a44e5d50c
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 9240cced-d98d-4d54-b969-ff3cea9c7b22
+			defaultHierarchy: LocalDateTable_7ef36fcf-606c-4424-a705-e16ec09816a2.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ffaf749c-0665-4541-93ba-56decc03ab50
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Categoria - Produto'
+		lineageTag: 2a336571-ee3c-45ef-ab55-d9ff94aeb66b
+
+		level Categoria
+			lineageTag: 571053b5-0ab5-485d-b435-1b49a589f523
+			column: Categoria
+
+		level Produto
+			lineageTag: 864b3d6b-0f5e-49a6-b646-dabfd5863391
+			column: Produto
+
+	hierarchy 'Família - Produto'
+		lineageTag: 01b40b92-0be2-4c4b-bda2-f9e627123577
+
+		level 'Família'
+			lineageTag: 13dbefc4-673c-49ae-827f-f3dce3cb418c
+			column: 'Família'
+
+		level Produto
+			lineageTag: 0af66ec5-2019-4e79-9565-3399cf02c690
+			column: Produto
+
+	hierarchy 'Classificação - Família - Produto'
+		lineageTag: b04fe92d-0e00-4b83-a503-b9b206e7aee2
+
+		level 'Classificação'
+			lineageTag: 6ba709ee-cb55-46b2-aadc-57dd786315a3
+			column: 'Classificação'
+
+		level 'Família'
+			lineageTag: e2b8a540-1cc8-4601-b630-c950bbe0f6ee
+			column: 'Família'
+
+		level Produto
+			lineageTag: d8f6cb05-bbf9-497e-95bf-d139976b8c3b
+			column: Produto
+
+	partition Produto = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Databases("localhost"),
+				  #"Navigation 1" = Source{[Name = "MoreRhythm_DM"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Schema = "dbo", Item = "DimProduct"]}[Data]
+				in
+				  #"Navigation 2"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
