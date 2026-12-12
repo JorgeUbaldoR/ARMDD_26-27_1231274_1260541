@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "matriz",
+  "position": {
+    "x": 646,
+    "y": 172,
+    "z": 5,
+    "height": 532,
+    "width": 614,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Cliente"
+                        }
+                      },
+                      "Hierarchy": "Segmento - Cliente"
+                    }
+                  },
+                  "Level": "Segmento"
+                }
+              },
+              "queryRef": "Cliente.Segmento - Cliente.Segmento",
+              "nativeQueryRef": "Segmento",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Cliente"
+                        }
+                      },
+                      "Hierarchy": "Segmento - Cliente"
+                    }
+                  },
+                  "Level": "Cliente"
+                }
+              },
+              "queryRef": "Cliente.Segmento - Cliente.Cliente",
+              "nativeQueryRef": "Cliente"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data"
+                    }
+                  },
+                  "Property": "Mês"
+                }
+              },
+              "queryRef": "Data.Mês",
+              "nativeQueryRef": "Mês"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vendas"
+                        }
+                      },
+                      "Property": "Valor com IVA"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Vendas.Valor com IVA)",
+              "nativeQueryRef": "Valor com IVA",
+              "displayName": "Valor com IVA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vendas"
+                    }
+                  },
+                  "Property": "Valor com IVA mês anterior"
+                }
+              },
+              "queryRef": "Vendas.Valor com IVA mês anterior",
+              "nativeQueryRef": "Valor com IVA mês anterior",
+              "displayName": "Valor com IVA mês anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vendas"
+                    }
+                  },
+                  "Property": "Variação face ao mês anterior"
+                }
+              },
+              "queryRef": "Vendas.Variação face ao mês anterior",
+              "nativeQueryRef": "Variação face ao mês anterior",
+              "displayName": "Variação face ao mês anterior"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalhe: segmento → cliente × mês'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

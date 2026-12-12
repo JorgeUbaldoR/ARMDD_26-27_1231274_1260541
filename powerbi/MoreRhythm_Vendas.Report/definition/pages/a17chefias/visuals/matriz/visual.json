@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "matriz",
+  "position": {
+    "x": 646,
+    "y": 172,
+    "z": 5,
+    "height": 532,
+    "width": 614,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Funcionário"
+                        }
+                      },
+                      "Hierarchy": "Chefe - Funcionário"
+                    }
+                  },
+                  "Level": "Chefe"
+                }
+              },
+              "queryRef": "Funcionário.Chefe - Funcionário.Chefe",
+              "nativeQueryRef": "Chefe",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Funcionário"
+                        }
+                      },
+                      "Hierarchy": "Chefe - Funcionário"
+                    }
+                  },
+                  "Level": "Funcionário"
+                }
+              },
+              "queryRef": "Funcionário.Chefe - Funcionário.Funcionário",
+              "nativeQueryRef": "Funcionário"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data"
+                    }
+                  },
+                  "Property": "Ano"
+                }
+              },
+              "queryRef": "Data.Ano",
+              "nativeQueryRef": "Ano"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data"
+                    }
+                  },
+                  "Property": "Semestre"
+                }
+              },
+              "queryRef": "Data.Semestre",
+              "nativeQueryRef": "Semestre"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vendas"
+                        }
+                      },
+                      "Property": "Valor com IVA"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Vendas.Valor com IVA)",
+              "nativeQueryRef": "Valor com IVA",
+              "displayName": "Valor com IVA"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalhe: chefe → funcionário × ano e semestre'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

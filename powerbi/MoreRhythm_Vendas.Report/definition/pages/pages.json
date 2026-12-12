@@ -6,7 +6,22 @@
     "a02cidadefamilia",
     "a03fornecedorfuncionario",
     "a04clientefuncionario",
-    "a05ultimodiames"
+    "a05ultimodiames",
+    "a06zonanorte",
+    "a07quadrimestre",
+    "a08primavera",
+    "a09categorias",
+    "a10diasuteis",
+    "a11classificacao",
+    "a12paiszona",
+    "a13entidade",
+    "a14departamento",
+    "a15porreceber",
+    "a16expedicao",
+    "a17chefias",
+    "a18pagamento",
+    "a19top5",
+    "a20variacao"
   ],
   "activePageName": "a00visaogeral"
 }
