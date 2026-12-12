@@ -250,55 +250,72 @@ table Vendas
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Data de pagamento' = LOOKUPVALUE ( Data[Data], Data[DateKey], Vendas[PaymentDateKey] )
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3d55e14-8f10-4df6-98b0-974634c5dbf7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
 	column 'Dias até pagamento' = ```
 			IF ( Vendas[PaymentDateKey] = -1, BLANK (),
 			    DATEDIFF ( RELATED ( Data[Data] ), LOOKUPVALUE ( Data[Data], Data[DateKey], Vendas[PaymentDateKey] ), DAY ) )
 			```
 		dataType: int64
 		formatString: 0
-		lineageTag: 89b95a54-0d5e-4195-8f15-45ec02278241
+		lineageTag: dd97c5d4-9d08-4795-b3e6-d3179352fb8b
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
-	measure 'Valor por receber' = CALCULATE ( SUM ( Vendas[Valor com IVA] ), Vendas[PaymentDateKey] = -1 )
+	measure 'Valor por receber' = ```
+			VAR _fim = EOMONTH ( MAX ( Data[Data] ), 0 )
+			RETURN
+			    CALCULATE ( SUM ( Vendas[Valor com IVA] ), REMOVEFILTERS ( Data ), Data[Data] <= _fim, Vendas[Data de pagamento] > _fim )
+			```
 		formatString: #,0.00
-		lineageTag: 3e84f119-262d-4d03-8da8-aba6be5af1cb
+		lineageTag: baadee37-5c57-4b22-95cb-3a372faea77a
 
 	measure '% Custo de expedição' = DIVIDE ( SUM ( Vendas[Custo de expedição] ), SUM ( Vendas[Valor com IVA] ) )
 		formatString: 0.00%
-		lineageTag: 735e9bb7-2b91-4e30-9f39-83753e872931
+		lineageTag: 001e4af8-e23a-40c2-a08f-8ff22fd60dda
 
 	measure 'Dias médios até pagamento' = CALCULATE ( AVERAGE ( Vendas[Dias até pagamento] ), Vendas[PaymentDateKey] <> -1 )
 		formatString: 0.0
-		lineageTag: bc518a3a-9098-4014-b3fc-097b021e0901
+		lineageTag: ab498a4a-2fee-48cd-a1bb-74b4bb05f9d7
 
 	measure 'Prazo médio acordado' = CALCULATE ( AVERAGEX ( Vendas, RELATED ( Cliente[Prazo de pagamento] ) ), Vendas[PaymentDateKey] <> -1 )
 		formatString: 0.0
-		lineageTag: 11b216c5-4281-4ad0-945a-b755e8f945e4
+		lineageTag: 822b8583-9446-4644-8a2f-83a12c4eade9
 
 	measure 'Atraso médio (dias)' = [Dias médios até pagamento] - [Prazo médio acordado]
 		formatString: 0.0
-		lineageTag: e68b76f0-134b-40c3-ab5d-0494753439ba
+		lineageTag: 5563dfd6-cff2-4e5c-8ef1-ae4933b81e0b
 
 	measure 'Valor pago (data de pagamento)' = CALCULATE ( SUM ( Vendas[Valor com IVA] ), Vendas[PaymentDateKey] <> -1, USERELATIONSHIP ( Vendas[PaymentDateKey], Data[DateKey] ) )
 		formatString: #,0.00
-		lineageTag: e10786b6-4bf2-48d7-a4fb-2ff846ca98ea
+		lineageTag: 60210aae-8126-41a4-a8bf-47c47538d942
 
 	measure 'Valor sem IVA (top 5)' = ```
 			VAR _rank = RANKX ( ALLSELECTED ( Produto[Produto] ), CALCULATE ( SUM ( Vendas[Valor sem IVA] ) ), , DESC, DENSE )
 			RETURN IF ( NOT ISINSCOPE ( Produto[Produto] ) || _rank <= 5, SUM ( Vendas[Valor sem IVA] ) )
 			```
 		formatString: #,0.00
-		lineageTag: c5850bfa-5963-45a4-afb0-97c08aa2e1a3
+		lineageTag: 6d270c14-8d15-4646-b9e5-071c0faa1371
 
-	measure 'Valor com IVA mês anterior' = CALCULATE ( SUM ( Vendas[Valor com IVA] ), DATEADD ( Data[Data], -1, MONTH ) )
+	measure 'Valor com IVA mês anterior' = ```
+			IF ( HASONEVALUE ( Data[Mês] ),
+			    VAR _dia = MAX ( Data[Data] )
+			    VAR _ini = EOMONTH ( _dia, -2 ) + 1
+			    VAR _fim = EOMONTH ( _dia, -1 )
+			    RETURN CALCULATE ( SUM ( Vendas[Valor com IVA] ), REMOVEFILTERS ( Data ), Data[Data] >= _ini, Data[Data] <= _fim ) )
+			```
 		formatString: #,0.00
-		lineageTag: 7887d333-6a18-4688-b07f-696bdd971485
+		lineageTag: 0319859f-843e-4857-b0b9-5998774adf98
 
 	measure 'Variação face ao mês anterior' = DIVIDE ( SUM ( Vendas[Valor com IVA] ) - [Valor com IVA mês anterior], [Valor com IVA mês anterior] )
 		formatString: 0.0%
-		lineageTag: fe9206a3-d655-491c-ba2b-99f84850a9e9
+		lineageTag: 09b75ca7-0f7b-4987-a1ba-8e925205b590
 
 	partition Vendas = m
 		mode: import

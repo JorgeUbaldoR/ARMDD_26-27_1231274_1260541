@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Análise 15 – Valor por receber (faturas por pagar), por mês da fatura",
+                    "value": "Análise 15 – Valor por receber no fim de cada mês",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "18pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Valor com IVA das faturas ainda por pagar, por mês da fatura em 2025, pela hierarquia Zona → Cliente.",
+                    "value": "Valor com IVA das faturas emitidas até ao fim de cada mês de 2025 e ainda não pagas nessa data, pela hierarquia Zona → Cliente.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#605E5C"

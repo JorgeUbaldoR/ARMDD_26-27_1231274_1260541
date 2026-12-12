@@ -17,18 +17,23 @@
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "Vendas"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Vendas"
+                        }
+                      },
+                      "Property": "Quantidade"
                     }
                   },
-                  "Property": "Valor com IVA mês anterior"
+                  "Function": 0
                 }
               },
-              "queryRef": "Vendas.Valor com IVA mês anterior",
-              "nativeQueryRef": "Valor com IVA mês anterior",
-              "displayName": "Valor com IVA mês anterior"
+              "queryRef": "Sum(Vendas.Quantidade)",
+              "nativeQueryRef": "Quantidade",
+              "displayName": "Quantidade"
             }
           ]
         }
@@ -48,7 +53,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "0L"
                 }
               }
             }

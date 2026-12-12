@@ -25,15 +25,15 @@
                           "Entity": "Vendas"
                         }
                       },
-                      "Property": "Quantidade"
+                      "Property": "IVA"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(Vendas.Quantidade)",
-              "nativeQueryRef": "Quantidade",
-              "displayName": "Quantidade"
+              "queryRef": "Sum(Vendas.IVA)",
+              "nativeQueryRef": "IVA",
+              "displayName": "IVA"
             }
           ]
         }
@@ -53,7 +53,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "2L"
                 }
               }
             }
